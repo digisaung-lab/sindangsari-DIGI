@@ -295,7 +295,7 @@
         <a href="#beranda" class="flex items-center gap-3 min-w-0">
           <div id="pub-logo-box" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl overflow-hidden bg-white border border-emerald-900/15 shadow-sm shrink-0 flex items-center justify-center"></div>
           <div class="min-w-0">
-            <div class="font-display font-bold text-base sm:text-xl text-emeraldDeep leading-tight truncate"> Pemerintah Desa Sindangsari</div>
+            <div class="font-display font-bold text-base sm:text-xl text-emeraldDeep leading-tight truncate">Desa Sindangsari</div>
             <div class="text-[11px] sm:text-xs font-medium text-bamboo truncate">Kec. Cikaum, Kab. Subang, Jawa Barat</div>
           </div>
         </a>
@@ -377,11 +377,11 @@
           <div class="max-w-3xl mx-auto md:mx-0">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur border border-white/25 text-xs sm:text-sm font-semibold mb-4">
               <span class="w-2 h-2 rounded-full bg-goldSoft"></span>
-              <span id="hero-greeting">Wilujeng sumping di Portal Resmi SAUNG DIGI</span>
+              <span id="hero-greeting">Wilujeng sumping di Portal Resmi</span>
             </div>
             <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight drop-shadow-sm">
               SAUNGDIGI<br />
-              <span class="text-goldSoft">Sindangsari Terhubung DIGItal</span>
+              <span class="text-goldSoft">Sindangsari Terhubun Digital</span>
             </h1>
             <p class="mt-4 text-sm sm:text-lg text-white/90 leading-relaxed max-w-2xl">
               Informasi resmi pemerintahan, layanan surat warga, berita terbaru, struktur perangkat desa, dan Pojok Sepuh.
@@ -417,7 +417,7 @@
         <div id="compact-backdrop-bg"></div>
         <div id="compact-backdrop-scrim" class="absolute inset-0 pointer-events-none"></div>
         <div class="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center text-center text-white">
-          <h2 id="cb-title" class="font-display text-2xl sm:text-3xl font-bold drop-shadow-sm">Pemerintah Desa Sindangsari</h2>
+          <h2 id="cb-title" class="font-display text-2xl sm:text-3xl font-bold drop-shadow-sm">Desa Sindangsari</h2>
           <p id="cb-subtitle" class="text-xs sm:text-sm text-white/90 font-medium mt-1 drop-shadow-sm">Kecamatan Cikaum, Kabupaten Subang, Jawa Barat</p>
           <div id="cb-badges" class="mt-3 flex flex-wrap justify-center gap-2 text-[11px] font-bold">
             <span class="px-3 py-1 rounded-full bg-white/18 backdrop-blur border border-white/25">Pelayanan Transparan</span>
@@ -687,10 +687,10 @@
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <span id="op-cloud-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-terra border border-amber-200">
+        <button type="button" id="op-cloud-badge" onclick="openCloudDiagModal()" title="Klik untuk melihat detail & cek koneksi Firestore" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-terra border border-amber-200 cursor-pointer hover:opacity-90 transition">
           <span class="w-2 h-2 rounded-full bg-amber-500"></span>
           <span>Menghubungkan...</span>
-        </span>
+        </button>
         <button type="button" onclick="previewPublicSite()" class="px-3.5 py-2 rounded-xl bg-sageSoft hover:bg-emerald-100 text-emeraldDeep text-xs sm:text-sm font-bold transition">
           Lihat Web Publik
         </button>
@@ -751,6 +751,21 @@
       <div class="mt-5 flex justify-center gap-3">
         <button type="button" onclick="closeModal('modal-crop')" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Batal</button>
         <button type="button" onclick="saveCroppedSOTKPhoto()" class="px-5 py-2.5 rounded-xl bg-forest text-white font-bold text-sm">Simpan Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Diagnostik Koneksi Firestore -->
+  <div id="modal-cloud-diag" class="hidden fixed inset-0 z-[55] bg-black/60 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target===this) closeModal('modal-cloud-diag')">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative">
+      <button type="button" onclick="closeModal('modal-cloud-diag')" class="absolute right-4 top-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">✕</button>
+      <h3 class="font-display text-xl font-bold text-emeraldDeep pr-8">Diagnostik Koneksi Firestore</h3>
+      <p class="text-xs text-slate-500 mt-1">Proyek Firebase: <strong>saung-digi</strong> • Database: <strong>(default)</strong> • Transport: <strong>Force Long Polling</strong></p>
+      <div id="cloud-diag-body" class="mt-4 space-y-2.5 text-xs"></div>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="button" onclick="runCloudDiagProbe()" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white font-bold text-xs">Tes Ulang Server</button>
+        <button type="button" onclick="window.SindangsariCloud?.refreshAll(); closeModal('modal-cloud-diag');" class="px-4 py-2 rounded-xl bg-forest text-white font-bold text-xs">Sambung Ulang</button>
+        <button type="button" onclick="closeModal('modal-cloud-diag')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Tutup</button>
       </div>
     </div>
   </div>
@@ -1245,6 +1260,15 @@
     let db = getDefaultData();
     let a11yState = { scale: 100, hc: false, rm: false, sm: false };
     let cloudStatus = { state: 'connecting', text: 'Menghubungkan Cloud...' };
+    let cloudDiag = {
+      online: navigator.onLine,
+      auth: 'Menunggu inisialisasi...',
+      lastError: '-',
+      lastServerAck: '-',
+      probe: 'Belum dijalankan.',
+      probeTone: 'neutral',
+      pageOrigin: location.origin || location.protocol
+    };
     let heroMoodOverride = 'auto';
     let activeNewsCat = 'Semua';
     let activeSOTKUnit = 'Semua';
@@ -1273,7 +1297,75 @@
       return getDefaultData();
     }
 
-    /* ---------- STATUS CLOUD & JEMBATAN FIREBASE ---------- */
+    /* ---------- STATUS CLOUD, DIAGNOSTIK & JEMBATAN FIREBASE ---------- */
+    function updateCloudDiagUI(patch = {}) {
+      cloudDiag = Object.assign({}, cloudDiag, patch, { online: navigator.onLine });
+      const modal = document.getElementById('modal-cloud-diag');
+      if (modal && !modal.classList.contains('hidden')) renderCloudDiagBody();
+    }
+
+    function renderCloudDiagBody() {
+      const box = document.getElementById('cloud-diag-body');
+      if (!box) return;
+      const probeCls = cloudDiag.probeTone === 'ok'
+        ? 'bg-emerald-50 border-emerald-200 text-forest'
+        : (cloudDiag.probeTone === 'err' ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-amber-50 border-amber-200 text-terra');
+      box.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500">Status Browser</div>
+            <div class="font-bold text-emeraldDeep mt-0.5">${cloudDiag.online ? 'Online (Terhubung jaringan)' : 'Offline (Tidak ada internet)'}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500">Alamat Halaman (Origin)</div>
+            <div class="font-mono text-[11px] text-emeraldDeep mt-0.5 break-all">${escapeHTML(cloudDiag.pageOrigin || '-')}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500">Status Autentikasi</div>
+            <div class="font-bold text-emeraldDeep mt-0.5">${escapeHTML(cloudDiag.auth || '-')}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500">Balasan Server Terakhir</div>
+            <div class="font-bold text-emeraldDeep mt-0.5">${escapeHTML(cloudDiag.lastServerAck || '-')}</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl border ${probeCls}">
+          <div class="text-[11px] font-bold uppercase tracking-wide mb-1">Hasil Cek Langsung Server Firestore</div>
+          <div class="font-semibold leading-relaxed">${escapeHTML(cloudDiag.probe || 'Belum dijalankan.')}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-bold text-slate-500">Catatan Error Terakhir SDK</div>
+          <div class="font-mono text-[11px] text-slate-700 mt-0.5 break-words">${escapeHTML(cloudDiag.lastError || '-')}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-cream border border-emerald-900/10 text-[11px] text-slate-700 leading-relaxed">
+          <strong class="text-emeraldDeep">Checklist cepat di Firebase Console (saung-digi):</strong>
+          <ul class="list-disc pl-4 mt-1 space-y-0.5">
+            <li><strong>Build → Firestore Database:</strong> pastikan database <code>(default)</code> sudah dibuat.</li>
+            <li><strong>Tab Rules:</strong> pastikan aturan belum kedaluwarsa (saat Test Mode, izinkan baca/tulis pada <code>/artifacts/{appId}/public/data/{col}/{doc}</code>).</li>
+            <li><strong>Build → Authentication → Sign-in method:</strong> aktifkan <em>Anonymous</em> jika memakai aturan <code>request.auth != null</code>.</li>
+            <li>Matikan sementara AdBlocker / Brave Shields atau uji langsung lewat tab browser biasa (bukan iframe preview).</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function openCloudDiagModal() {
+      renderCloudDiagBody();
+      openModal('modal-cloud-diag');
+      if (cloudDiag.probe === 'Belum dijalankan.') {
+        runCloudDiagProbe();
+      }
+    }
+
+    async function runCloudDiagProbe() {
+      updateCloudDiagUI({ probe: 'Memeriksa server firestore.googleapis.com...', probeTone: 'neutral' });
+      if (window.SindangsariCloud?.diagnose) {
+        await window.SindangsariCloud.diagnose(false);
+      } else {
+        updateCloudDiagUI({ probe: 'Modul Firebase belum selesai dimuat.', probeTone: 'err' });
+      }
+    }
+
     function updateCloudStatusUI(state, text) {
       cloudStatus = { state, text };
       const opBadge = document.getElementById('op-cloud-badge');
@@ -1290,7 +1382,7 @@
         const boxCls = state === 'online'
           ? 'bg-emerald-50 text-forest border-emerald-200'
           : (state === 'error' ? 'bg-rose-50 text-rose-700 border-rose-200' : (state === 'test' ? 'bg-sky-50 text-sky-800 border-sky-200' : 'bg-amber-50 text-terra border-amber-200'));
-        opBadge.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold border ${boxCls}`;
+        opBadge.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer hover:opacity-90 transition ${boxCls}`;
         opBadge.innerHTML = `<span class="w-2 h-2 rounded-full ${dotCls}"></span><span>${escapeHTML(text)}</span>`;
       }
       if (pubBadge) {
@@ -2331,6 +2423,7 @@
             <div class="text-xs text-slate-500">Total dokumen tersinkron: ${totalDocs} (terpisah per koleksi agar aman di bawah batas 1 MB).</div>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openCloudDiagModal()" class="px-4 py-2 rounded-xl bg-amber-50 text-terra border border-amber-200 font-bold text-xs">Cek Diagnostik</button>
             <button type="button" onclick="window.SindangsariCloud?.pushAll(false)" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white font-bold text-xs">Kirim Ulang ke Cloud</button>
             <button type="button" onclick="window.SindangsariCloud?.refreshAll()" class="px-4 py-2 rounded-xl bg-sageSoft text-emeraldDeep font-bold text-xs">Muat Ulang dari Cloud</button>
           </div>
@@ -3229,6 +3322,7 @@
             <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3 text-sm">
               <h3 class="font-bold text-lg text-emeraldDeep">Cadangan, Cloud & Reset Data</h3>
               <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="openCloudDiagModal()" class="px-4 py-2 rounded-xl bg-amber-50 text-terra border border-amber-200 font-bold">Cek Diagnostik</button>
                 <button type="button" onclick="window.SindangsariCloud?.pushAll(false)" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white font-bold">Kirim Ulang ke Cloud</button>
                 <button type="button" onclick="window.SindangsariCloud?.refreshAll()" class="px-4 py-2 rounded-xl bg-sageSoft text-emeraldDeep font-bold">Muat Ulang dari Cloud</button>
               </div>
@@ -3396,6 +3490,7 @@
     window.db = db;
     window.getDefaultData = getDefaultData;
     window.updateCloudStatusUI = updateCloudStatusUI;
+    window.updateCloudDiagUI = updateCloudDiagUI;
     window.refreshUIAfterCloudUpdate = refreshUIAfterCloudUpdate;
     window.showToast = showToast;
 
@@ -3461,6 +3556,16 @@
       }
     }
 
+    function uiDiag(patch) {
+      try {
+        if (typeof window.updateCloudDiagUI === 'function') {
+          window.updateCloudDiagUI(patch);
+        }
+      } catch (e) {
+        console.warn('uiDiag fallback:', e);
+      }
+    }
+
     function uiToast(msg, isWarn = false) {
       try {
         if (typeof window.showToast === 'function') {
@@ -3489,6 +3594,7 @@
     let initialSeedDone = false;
     let seedingInFlight = false;
     let serverConfirmed = false;
+    let hasFatalError = false;
     let connectTimeoutTimer = null;
     let unsubscribers = [];
 
@@ -3505,6 +3611,13 @@
              msg.includes('network-request-failed');
     }
 
+    function isDbMissingError(err) {
+      const code = err?.code || '';
+      const msg = String(err?.message || '').toLowerCase();
+      return code === 'not-found' ||
+             (msg.includes('database') && msg.includes('does not exist'));
+    }
+
     function clearConnectTimer() {
       if (connectTimeoutTimer) {
         clearTimeout(connectTimeoutTimer);
@@ -3514,37 +3627,147 @@
 
     function startConnectTimer() {
       clearConnectTimer();
-      connectTimeoutTimer = setTimeout(() => {
-        if (!serverConfirmed) {
-          uiStatus('offline', 'Offline / cek koneksi & database Firestore');
+      connectTimeoutTimer = setTimeout(async () => {
+        if (!serverConfirmed && !hasFatalError) {
+          await probeFirestoreHealth(true);
         }
-      }, 8000);
+      }, 12000);
     }
 
     function markServerConfirmed() {
       serverConfirmed = true;
+      hasFatalError = false;
       clearConnectTimer();
+      const nowStr = new Date().toLocaleTimeString('id-ID');
+      uiDiag({ lastServerAck: `${nowStr} WIB`, lastError: '-' });
       uiStatus(cloudUser ? 'online' : 'test', cloudUser ? 'Sinkron Real-Time' : 'Sinkron Real-Time (Test Mode)');
+    }
+
+    async function probeFirestoreHealth(updateBadgeIfUnconfirmed = false) {
+      if (!navigator.onLine) {
+        const msg = 'Perangkat sedang offline (tidak terhubung ke jaringan internet).';
+        uiDiag({ probe: msg, probeTone: 'err' });
+        if (updateBadgeIfUnconfirmed && !serverConfirmed && !hasFatalError) {
+          uiStatus('offline', 'Perangkat offline');
+        }
+        return { ok: false, reason: 'browser-offline' };
+      }
+
+      const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/artifacts/${encodeURIComponent(getAppId())}/public/data/meta/settings`;
+      const headers = {};
+      if (cloudUser && typeof cloudUser.getIdToken === 'function') {
+        try {
+          const token = await cloudUser.getIdToken();
+          if (token) headers['Authorization'] = `Bearer ${token}`;
+        } catch {}
+      }
+
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 7000);
+      try {
+        const res = await fetch(url, { method: 'GET', headers, signal: ctrl.signal });
+        clearTimeout(t);
+        let body = null;
+        try { body = await res.json(); } catch {}
+        const apiMsg = String(body?.error?.message || '');
+        const apiLower = apiMsg.toLowerCase();
+
+        if (res.status === 200) {
+          const msg = 'Database Firestore (default) AKTIF dan dapat dibaca via REST! Jika badge masih belum hijau, kemungkinan koneksi real-time SDK terhalang ekstensi/iframe.';
+          uiDiag({ probe: msg, probeTone: 'ok' });
+          if (updateBadgeIfUnconfirmed && !serverConfirmed && !hasFatalError) {
+            uiStatus('offline', 'Koneksi SDK tertahan (klik badge ini)');
+          }
+          return { ok: true, status: 200 };
+        }
+
+        if (res.status === 404) {
+          if (apiLower.includes('database') && apiLower.includes('does not exist')) {
+            const msg = 'Database Firestore "(default)" belum dibuat di proyek saung-digi. Buka Firebase Console → Build → Firestore Database → Create database.';
+            uiDiag({ probe: msg, probeTone: 'err', lastError: apiMsg });
+            if (updateBadgeIfUnconfirmed && !serverConfirmed) {
+              hasFatalError = true;
+              uiStatus('error', 'Database Firestore belum dibuat');
+            }
+            return { ok: false, status: 404, reason: 'db-missing' };
+          }
+          const msg = 'Database Firestore (default) AKTIF & terjangkau (HTTP 404 dokumen awal belum ada). Klik "Sambung Ulang" atau "Kirim Ulang ke Cloud".';
+          uiDiag({ probe: msg, probeTone: 'ok' });
+          if (updateBadgeIfUnconfirmed && !serverConfirmed && !hasFatalError) {
+            uiStatus('offline', 'Menunggu data awal Cloud (klik badge)');
+          }
+          return { ok: true, status: 404 };
+        }
+
+        if (res.status === 403) {
+          const msg = 'Akses DITOLAK oleh Security Rules Firestore (HTTP 403). Periksa tab Rules di Firebase Console (Test Mode mungkin belum aktif atau sudah kedaluwarsa).';
+          uiDiag({ probe: msg, probeTone: 'err', lastError: apiMsg || 'HTTP 403 PERMISSION_DENIED' });
+          if (updateBadgeIfUnconfirmed && !serverConfirmed) {
+            hasFatalError = true;
+            uiStatus('error', 'Ditolak Rules Firestore (cek tab Rules)');
+          }
+          return { ok: false, status: 403, reason: 'permission-denied' };
+        }
+
+        const msg = `Server Firestore membalas HTTP ${res.status}: ${apiMsg || res.statusText}`;
+        uiDiag({ probe: msg, probeTone: 'err', lastError: msg });
+        if (updateBadgeIfUnconfirmed && !serverConfirmed && !hasFatalError) {
+          uiStatus('error', `Gangguan Server (HTTP ${res.status})`);
+        }
+        return { ok: false, status: res.status };
+      } catch (err) {
+        clearTimeout(t);
+        const msg = err?.name === 'AbortError'
+          ? 'Permintaan ke firestore.googleapis.com kehabisan waktu (timeout 7 detik). Cek koneksi internet atau coba matikan AdBlocker/VPN.'
+          : 'Koneksi ke firestore.googleapis.com diblokir browser/jaringan (cek AdBlocker, Brave Shields, Firewall, atau buka di luar iframe preview).';
+        uiDiag({ probe: msg, probeTone: 'err', lastError: `${err?.name || 'FetchError'}: ${err?.message || ''}` });
+        if (updateBadgeIfUnconfirmed && !serverConfirmed && !hasFatalError) {
+          uiStatus('offline', 'Server terblokir / timeout (klik badge)');
+        }
+        return { ok: false, reason: 'network-blocked' };
+      }
     }
 
     function reportErr(label, err, silentToast = false) {
       const code = err?.code || '';
+      const timeStr = new Date().toLocaleTimeString('id-ID');
+      uiDiag({ lastError: `[${timeStr}] ${label}: ${code || 'error'} — ${err?.message || ''}` });
+
       if (code === 'permission-denied') {
+        hasFatalError = true;
+        clearConnectTimer();
         console.error(`Firestore [${label}]:`, err);
-        uiStatus('error', 'Ditolak aturan Firestore (aktifkan Test Mode)');
+        uiStatus('error', 'Ditolak Rules Firestore (cek tab Rules)');
         if (!silentToast) {
-          uiToast(`Akses Firestore ditolak (${label}). Cek aturan keamanan.`, true);
+          uiToast(`Akses Firestore ditolak (${label}). Cek Security Rules di Firebase Console.`, true);
         }
         return;
       }
+
+      if (isDbMissingError(err)) {
+        hasFatalError = true;
+        clearConnectTimer();
+        console.error(`Firestore [${label}] DB missing:`, err);
+        uiStatus('error', 'Database Firestore belum dibuat');
+        if (!silentToast) {
+          uiToast('Database Firestore (default) belum dibuat di proyek saung-digi.', true);
+        }
+        return;
+      }
+
       if (isOfflineError(err)) {
         console.warn(`Firestore [${label}] offline/unavailable:`, err?.message || code);
-        uiStatus('offline', 'Offline — menunggu koneksi Firestore');
+        if (!hasFatalError) {
+          uiStatus('offline', 'Offline — menunggu koneksi Firestore');
+        }
         if (!silentToast) {
           uiToast('Koneksi ke Firestore sedang offline. Perubahan akan tersinkron saat online.', true);
         }
         return;
       }
+
+      hasFatalError = true;
+      clearConnectTimer();
       console.error(`Firestore [${label}]:`, err);
       uiStatus('error', `Gangguan Cloud (${code || 'error'})`);
       if (!silentToast) {
@@ -3564,6 +3787,7 @@
       }
       try {
         await setDoc(docRef(colName, id), data);
+        markServerConfirmed();
         return true;
       } catch (err) {
         reportErr(`${colName}/${id}`, err);
@@ -3579,6 +3803,7 @@
       }
       try {
         await deleteDoc(docRef(colName, id));
+        markServerConfirmed();
         return true;
       } catch (err) {
         reportErr(`hapus ${colName}/${id}`, err);
@@ -3646,6 +3871,7 @@
         await Promise.all(list.map((item, idx) =>
           setDoc(docRef('sotk', item.id), { ...item, order: item.order ?? idx, updatedAt: Date.now() })
         ));
+        markServerConfirmed();
         return true;
       } catch (err) {
         reportErr('sotk batch', err);
@@ -3718,10 +3944,10 @@
     function startListeners() {
       stopListeners();
       serverConfirmed = false;
+      hasFatalError = false;
       startConnectTimer();
 
       // 1. Meta docs (settings, banner/ticker, logo, backdrop)
-      // Menggunakan includeMetadataChanges agar tidak melakukan seed atau error saat offline/cache kosong
       unsubscribers.push(onSnapshot(colRef('meta'), { includeMetadataChanges: true }, (snap) => {
         const cur = getDB();
         const def = getDefaults();
@@ -3811,7 +4037,7 @@
       unsubscribers.push(onSnapshot(colRef('aspirations'), { includeMetadataChanges: true }, (snap) => {
         const cur = getDB();
         if (!cur) return;
-        if (snap.metadata.fromCache && !serverConfirmed) return;
+        if (snap.metadata.fromCache && (snap.empty || !serverConfirmed)) return;
         if (!snap.metadata.fromCache) markServerConfirmed();
         const items = [];
         snap.forEach(d => items.push({ ...d.data(), id: d.id }));
@@ -3827,24 +4053,30 @@
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           const cred = await signInWithCustomToken(auth, __initial_auth_token);
           cloudUser = cred.user;
+          uiDiag({ auth: 'Custom Token OK' });
         } else {
           const cred = await signInAnonymously(auth);
           cloudUser = cred.user;
+          uiDiag({ auth: 'Anonymous Auth OK' });
         }
       } catch (authErr) {
-        console.warn('Auth notice:', authErr?.code || authErr?.message);
-        if (authErr?.code === 'auth/operation-not-allowed' ||
-            authErr?.code === 'auth/configuration-not-found' ||
-            authErr?.code === 'auth/admin-restricted-operation' ||
-            authErr?.code === 'auth/unauthorized-domain' ||
-            authErr?.code === 'auth/network-request-failed') {
-          // Firestore Test Mode masih bisa diakses langsung / menunggu koneksi pulih
+        const code = authErr?.code || 'auth-error';
+        console.warn('Auth notice:', code, authErr?.message);
+        if (code === 'auth/operation-not-allowed' ||
+            code === 'auth/configuration-not-found' ||
+            code === 'auth/admin-restricted-operation' ||
+            code === 'auth/unauthorized-domain' ||
+            code === 'auth/network-request-failed') {
           allowTestMode = true;
+          uiDiag({ auth: `Test Mode fallback (${code})` });
+        } else {
+          uiDiag({ auth: `Gagal (${code})` });
         }
       }
     }
 
     async function refreshAll(silent = false) {
+      hasFatalError = false;
       if (!fsDb) {
         await initCloud();
         return;
@@ -3876,9 +4108,10 @@
         }
         if (!fsDb) {
           try {
-            // Auto-detect long polling membantu saat WebChannel terblokir di iframe Preview / proxy
+            // Force long polling mencegah stall WebChannel di iframe preview / firewall / proxy
             fsDb = initializeFirestore(fbApp, {
-              experimentalAutoDetectLongPolling: true
+              experimentalForceLongPolling: true,
+              ignoreUndefinedProperties: true
             });
           } catch {
             fsDb = getFirestore(fbApp);
@@ -3895,7 +4128,7 @@
           return;
         }
 
-        // Langsung pasang listener real-time tanpa blocking getDoc() agar tidak gagal saat offline
+        // Langsung pasang listener real-time tanpa blocking getDoc()
         startListeners();
       } catch (err) {
         reportErr('initCloud', err, true);
@@ -3904,9 +4137,11 @@
 
     window.addEventListener('offline', () => {
       uiStatus('offline', 'Offline — menunggu koneksi');
+      uiDiag({ online: false });
     });
 
     window.addEventListener('online', () => {
+      uiDiag({ online: true });
       refreshAll(true);
     });
 
@@ -3922,7 +4157,8 @@
       saveAspiration,
       deleteDocItem,
       pushAll,
-      refreshAll
+      refreshAll,
+      diagnose: probeFirestoreHealth
     };
 
     if (document.readyState === 'loading') {
