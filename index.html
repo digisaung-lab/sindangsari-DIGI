@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Resmi Desa Sindangsari — Kec. Cikaum, Kab. Subang</title>
+  <meta name="description" content="Portal resmi Desa Sindangsari, Kecamatan Cikaum, Kabupaten Subang, Jawa Barat. Informasi desa, berita, SOTK, layanan surat, agenda, dan pojok ramah lansia." />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="" />
+
+  <!-- Google Fonts: Lora & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F0',
+            emeraldDeep: '#12352A',
+            forest: '#1B4D3E',
+            bamboo: '#2D6A4F',
+            sageSoft: '#ECF3EE',
+            gold: '#C88A2E',
+            goldSoft: '#FDF4E3',
+            terra: '#B45309',
+            ink: '#1C2621'
+          },
+          fontFamily: {
+            display: ['Lora', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      font-size: 16px;
+    }
+
+    body {
+      background-color: #FAF7F0;
+      color: #1C2621;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Kawung subtle geometric SVG pattern */
+    .kawung-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C88A2E' stroke-opacity='0.14' stroke-width='1.2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='36' cy='12' r='10'/%3E%3Ccircle cx='12' cy='36' r='10'/%3E%3Ccircle cx='36' cy='36' r='10'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Accessibility Modes */
+    body.high-contrast {
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+    }
+    body.high-contrast .hc-card {
+      background-color: #FFFFFF !important;
+      border: 2px solid #000000 !important;
+      color: #000000 !important;
+      box-shadow: none !important;
+    }
+    body.high-contrast .hc-muted {
+      color: #111111 !important;
+    }
+    body.high-contrast .hc-bg-soft {
+      background-color: #F4F4E8 !important;
+    }
+    body.high-contrast a:focus-visible,
+    body.high-contrast button:focus-visible,
+    body.high-contrast input:focus-visible,
+    body.high-contrast textarea:focus-visible,
+    body.high-contrast select:focus-visible {
+      outline: 3px solid #B45309 !important;
+      outline-offset: 2px !important;
+    }
+
+    body.reduce-motion *,
+    body.reduce-motion *::before,
+    body.reduce-motion *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    body.simple-mode .decor-only {
+      display: none !important;
+    }
+    body.simple-mode .simple-big-pad {
+      padding: 1.5rem !important;
+    }
+
+    /* Day/Night Hero Skies */
+    .hero-sky { transition: background 0.9s ease; }
+    .hero-pagi { background: linear-gradient(180deg, #12352A 0%, #1F6049 52%, #E8B968 100%); }
+    .hero-siang { background: linear-gradient(180deg, #145B73 0%, #2B8480 55%, #CBE7DA 100%); }
+    .hero-sore { background: linear-gradient(180deg, #3A1F2D 0%, #92452B 52%, #E9A65B 100%); }
+    .hero-malam { background: linear-gradient(180deg, #091B15 0%, #12352A 60%, #1B4D3E 100%); }
+
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(24px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+    .cloud-1 { animation: cloudDrift 24s ease-in-out infinite; }
+    .cloud-2 { animation: cloudDrift 32s ease-in-out infinite reverse; }
+    .star-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+
+    /* Running text marquee */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 36s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track,
+    .ticker-wrap:active .ticker-track,
+    body.reduce-motion .ticker-track {
+      animation-play-state: paused;
+    }
+
+    /* Breathing Guide Circle */
+    .breath-orb {
+      transition: transform 4s ease-in-out, background-color 1s ease;
+    }
+    .breath-inhale { transform: scale(1.32); background-color: #2D6A4F; }
+    .breath-hold { transform: scale(1.32); background-color: #C88A2E; }
+    .breath-exhale { transform: scale(0.92); background-color: #1B4D3E; }
+
+    /* Voice mic pulse */
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(185, 28, 28, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0); }
+    }
+    .mic-active { animation: micPulse 1.5s infinite; }
+
+    /* SOTK Connector */
+    .sotk-line-v {
+      width: 2px;
+      height: 26px;
+      background-color: #2D6A4F;
+      margin: 0 auto;
+    }
+
+    /* Silent copyright target (zero hint) */
+    #silent-footer-copy {
+      cursor: default;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Rich content inside news reader */
+    .article-prose p { margin-bottom: 1rem; }
+    .article-prose ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+    .article-prose blockquote {
+      border-left: 4px solid #C88A2E;
+      padding: 0.75rem 1rem;
+      background: #FDF4E3;
+      border-radius: 0 0.75rem 0.75rem 0;
+      margin: 1rem 0;
+      font-style: italic;
+    }
+    /* Compact & Stable Backdrop */
+    #compact-backdrop {
+      overflow: hidden;
+      position: relative;
+      min-height: 180px;
+      contain: layout paint;
+      border-bottom: 2px solid rgba(200, 138, 46, 0.35);
+    }
+    .backdrop-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      pointer-events: none;
+    }
+    .backdrop-static-layer {
+      transform: translateZ(0);
+    }
+    .backdrop-fixed-desktop {
+      background-attachment: fixed;
+    }
+    @media (max-width: 768px) {
+      .backdrop-fixed-desktop {
+        background-attachment: scroll !important;
+      }
+    }
+    body.reduce-motion .backdrop-layer,
+    body.reduce-motion .backdrop-fixed-desktop {
+      background-attachment: scroll !important;
+      filter: none !important;
+    }
+    body.high-contrast #compact-backdrop-scrim {
+      background: rgba(0, 0, 0, 0.8) !important;
+    }
+    #hero-underlay {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      pointer-events: none;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .print-card { break-inside: avoid; border: 1px solid #333 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+
+  <!-- =========================================================================
+       VIEW 1: #view-public (CLEAN PUBLIC PORTAL — ZERO ADMIN UI)
+  ========================================================================== -->
+  <div id="view-public">
+
+    <!-- Optional Top Announcement Banner -->
+    <div id="pub-top-banner" class="hidden"></div>
+
+    <!-- Return to Operator Pill (ONLY visible when an active session exists) -->
+    <div id="session-return-pill" class="hidden fixed bottom-4 right-4 z-[70] no-print">
+      <button type="button" onclick="enterOperatorWorkspace()" class="px-4 py-2.5 rounded-full bg-emeraldDeep text-goldSoft font-bold text-xs shadow-2xl border-2 border-gold hover:bg-forest transition">
+        ← Kembali ke Panel Operator
+      </button>
+    </div>
+
+    <!-- Elderly-Friendly Accessibility Bar -->
+    <div class="bg-emeraldDeep text-white text-xs sm:text-sm py-2 px-3 no-print">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-bold text-goldSoft mr-1">Teks:</span>
+          <button type="button" data-fscale="90" onclick="setFontScale(90)" class="fscale-btn px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 font-bold">A-</button>
+          <button type="button" data-fscale="100" onclick="setFontScale(100)" class="fscale-btn px-2 py-0.5 rounded bg-gold font-bold">A</button>
+          <button type="button" data-fscale="115" onclick="setFontScale(115)" class="fscale-btn px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 font-bold">A+</button>
+          <button type="button" data-fscale="130" onclick="setFontScale(130)" class="fscale-btn px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 font-bold">A++</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-contrast" type="button" onclick="toggleA11y('high-contrast')" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 font-semibold">Kontras Tinggi</button>
+          <button id="btn-motion" type="button" onclick="toggleA11y('reduce-motion')" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 font-semibold">Tenangkan Layar</button>
+          <button id="btn-simple" type="button" onclick="toggleA11y('simple-mode')" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 font-semibold">Mode Sederhana</button>
+          <button type="button" onclick="toggleGlobalTTS()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-gold hover:bg-terra font-bold text-white">
+            <span id="lbl-tts-global">Dengarkan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-emerald-900/10 shadow-sm no-print">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <a href="#beranda" class="flex items-center gap-3 min-w-0">
+          <div id="pub-logo-wrap" class="w-11 h-11 rounded-xl bg-white border border-gold/50 flex items-center justify-center shadow-md shrink-0 overflow-hidden"></div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-lg sm:text-xl text-emeraldDeep leading-tight truncate">Desa Sindangsari</div>
+            <div class="text-xs text-bamboo font-semibold truncate">Kec. Cikaum, Kab. Subang</div>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-bold text-emeraldDeep">
+          <a href="#beranda" class="hover:text-terra transition">Beranda</a>
+          <a href="#berita" class="hover:text-terra transition">Berita</a>
+          <a href="#sotk" class="hover:text-terra transition">SOTK</a>
+          <a href="#layanan" class="hover:text-terra transition">Layanan</a>
+          <a href="#agenda" class="hover:text-terra transition">Agenda</a>
+          <a href="#pojok-sepuh" class="hover:text-terra transition">Pojok Sepuh</a>
+          <a href="#aspirasi" class="hover:text-terra transition">Aspirasi</a>
+        </nav>
+
+        <div class="hidden xl:flex flex-col items-end leading-tight shrink-0">
+          <span id="pub-live-clock" class="text-xs font-bold text-emeraldDeep">WIB</span>
+          <span id="pub-office-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sageSoft text-forest mt-0.5">Memuat status...</span>
+        </div>
+
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-xl bg-sageSoft text-emeraldDeep" aria-label="Buka Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <nav id="pub-mobile-nav" class="hidden lg:hidden bg-white border-t border-emerald-900/10 px-4 py-3 space-y-2 text-sm font-bold text-emeraldDeep">
+        <a href="#beranda" onclick="toggleMobileNav()" class="block py-1.5">Beranda</a>
+        <a href="#berita" onclick="toggleMobileNav()" class="block py-1.5">Berita & Update</a>
+        <a href="#sotk" onclick="toggleMobileNav()" class="block py-1.5">Struktur SOTK</a>
+        <a href="#layanan" onclick="toggleMobileNav()" class="block py-1.5">Layanan Surat</a>
+        <a href="#agenda" onclick="toggleMobileNav()" class="block py-1.5">Agenda Desa</a>
+        <a href="#pojok-sepuh" onclick="toggleMobileNav()" class="block py-1.5">Pojok Sepuh</a>
+        <a href="#aspirasi" onclick="toggleMobileNav()" class="block py-1.5">Aspirasi Warga</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Animasi Siang-Malam -->
+      <section id="beranda" class="hero-sky hero-pagi relative overflow-hidden text-white min-h-[380px] sm:min-h-[430px] flex items-center">
+        <div id="hero-underlay" class="hidden"></div>
+
+        <!-- Decorative sky elements -->
+        <div class="decor-only absolute inset-0 pointer-events-none">
+          <div id="hero-stars" class="hidden absolute inset-0">
+            <span class="star-twinkle absolute top-10 left-[12%] w-1.5 h-1.5 bg-white rounded-full"></span>
+            <span class="star-twinkle absolute top-16 left-[34%] w-1 h-1 bg-white rounded-full" style="animation-delay:.7s"></span>
+            <span class="star-twinkle absolute top-8 left-[62%] w-1.5 h-1.5 bg-white rounded-full" style="animation-delay:1.2s"></span>
+            <span class="star-twinkle absolute top-20 left-[82%] w-1 h-1 bg-white rounded-full" style="animation-delay:1.8s"></span>
+          </div>
+          <div id="hero-celestial" class="absolute top-8 right-[10%] w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-goldSoft shadow-[0_0_45px_rgba(253,244,227,0.75)] transition-colors duration-700"></div>
+          <div class="cloud-1 absolute top-12 left-[8%] w-28 h-8 rounded-full bg-white/20 blur-[1px]"></div>
+          <div class="cloud-2 absolute top-24 left-[55%] w-36 h-9 rounded-full bg-white/15 blur-[1px]"></div>
+          <svg class="absolute bottom-0 left-0 w-full h-24 sm:h-32 opacity-30" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none">
+            <path d="M0,70 Q250,10 520,65 T1200,50 L1200,120 L0,120 Z" fill="#12352A"/>
+          </svg>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 py-14 sm:py-18 w-full">
+          <div class="max-w-3xl">
+            <span id="hero-greeting" class="inline-block px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-goldSoft font-bold text-xs sm:text-sm mb-3 backdrop-blur-sm">
+              Sampurasun! Wilujeng Sumping
+            </span>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight drop-shadow">
+              Portal Resmi SAUNG DIGI
+            </h1>
+            <p class="mt-3 text-base sm:text-lg text-white/95 max-w-2xl leading-relaxed">
+              Sindangsari Terhubung Gidital — Pusat informasi, layanan surat warga, berita desa, struktur pemerintahan (SOTK), Kecamatan Cikaum, Kabupaten Subang, Jawa Barat.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#layanan" class="px-6 py-3 rounded-2xl bg-gold hover:bg-terra text-white font-bold shadow-lg transition">Cek Syarat Surat</a>
+              <a href="#berita" class="px-6 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold backdrop-blur-sm transition">Baca Berita Desa</a>
+              <a href="#pojok-sepuh" class="px-6 py-3 rounded-2xl bg-emeraldDeep/80 hover:bg-emeraldDeep border border-white/20 text-goldSoft font-bold transition">Pojok Sepuh</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Info Kilat (Running Text Ticker) -->
+      <div class="bg-emeraldDeep text-white border-y border-gold/40 py-2.5 overflow-hidden no-print">
+        <div class="max-w-7xl mx-auto px-4 flex items-center gap-3">
+          <span class="shrink-0 px-2.5 py-0.5 rounded bg-gold text-white text-xs font-extrabold uppercase tracking-wide">Info Kilat</span>
+          <div class="ticker-wrap overflow-hidden flex-1">
+            <div id="pub-ticker-track" class="ticker-track gap-10 text-sm font-medium whitespace-nowrap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FITUR: Background Compact & Stabil tepat di bawah animasi siang-malam -->
+      <section id="compact-backdrop" aria-label="Latar Ringkas Desa Sindangsari" class="relative w-full flex items-center justify-center">
+        <div id="compact-backdrop-bg" class="backdrop-layer backdrop-static-layer"></div>
+        <div id="compact-backdrop-scrim" class="absolute inset-0 pointer-events-none"></div>
+        <div class="relative z-10 max-w-5xl mx-auto px-4 py-6 w-full text-center text-white">
+          <h2 id="compact-backdrop-title" class="font-display text-xl sm:text-2xl lg:text-3xl font-bold leading-snug drop-shadow">
+            Wilujeng Sumping di Portal Resmi SAUNG DIGI — Guyub Rukun, Melayani Sepenuh Hati
+          </h2>
+          <p id="compact-backdrop-sub" class="text-xs sm:text-sm text-white/90 font-medium mt-1">
+            Kecamatan Cikaum, Kabupaten Subang, Jawa Barat
+          </p>
+          <div id="compact-backdrop-badges" class="mt-3 flex flex-wrap justify-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-emeraldDeep/80 border border-white/25 backdrop-blur-sm">Jam Layanan: Senin–Jumat 08.00–15.00 WIB</span>
+            <span class="px-3 py-1 rounded-full bg-emeraldDeep/80 border border-white/25 backdrop-blur-sm">Wilayah: Dusun Pabuaran · Krajan Selatan · Bongas</span>
+            <a href="tel:112" class="px-3 py-1 rounded-full bg-rose-700/90 hover:bg-rose-700 border border-white/25">Darurat Terpadu: 112</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Berita & Update Desa -->
+      <section id="berita" class="max-w-7xl mx-auto px-4 py-14">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-terra">Kabar Warga</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-emeraldDeep mt-1">Berita & Update Desa</h2>
+          </div>
+          <div id="pub-news-filters" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="pub-news-featured" class="mb-6"></div>
+        <div id="pub-news-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- Struktur Organisasi & Tata Kerja (SOTK) -->
+      <section id="sotk" class="bg-sageSoft border-y border-emerald-900/10 py-14">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-terra">Pemerintahan Desa</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-emeraldDeep mt-1">Struktur Organisasi (SOTK)</h2>
+            <p class="text-slate-700 mt-1 hc-muted">Sesuai Permendagri No. 84 Tahun 2015. Ketuk kartu perangkat untuk melihat uraian tugas.</p>
+          </div>
+          <div id="pub-sotk-container" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- Layanan Surat Warga -->
+      <section id="layanan" class="max-w-7xl mx-auto px-4 py-14">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-terra">Mudah & Jelas</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-emeraldDeep mt-1">Layanan Surat Warga</h2>
+            <p class="text-slate-700 mt-1 hc-muted">Persiapkan berkas dari rumah dengan daftar centang di bawah sebelum menuju Kantor Desa.</p>
+          </div>
+          <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-white border border-emerald-900/20 text-emeraldDeep font-bold text-sm hover:bg-sageSoft transition no-print">
+            Cetak Daftar Syarat
+          </button>
+        </div>
+
+        <div id="pub-services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- Agenda Kegiatan Desa -->
+      <section id="agenda" class="bg-white border-y border-emerald-900/10 py-14">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-terra">Jadwal Bersama</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-emeraldDeep mt-1">Agenda Kegiatan Desa</h2>
+          </div>
+          <div id="pub-agenda-grid" class="grid md:grid-cols-2 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- Pojok Sepuh (4 Interactive Tabs) -->
+      <section id="pojok-sepuh" class="max-w-7xl mx-auto px-4 py-14">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-terra">Ramah Orang Tua & Sesepuh</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-emeraldDeep mt-1">Pojok Sepuh</h2>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+          <button type="button" onclick="switchSepuhTab('papatah')" data-stab="papatah" class="stab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-forest text-white">Papatah Sunda</button>
+          <button type="button" onclick="switchSepuhTab('napas')" data-stab="napas" class="stab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white border border-emerald-900/15 text-emeraldDeep">Napas Sehat</button>
+          <button type="button" onclick="switchSepuhTab('pasar')" data-stab="pasar" class="stab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white border border-emerald-900/15 text-emeraldDeep">Pasar Warga</button>
+          <button type="button" onclick="switchSepuhTab('galeri')" data-stab="galeri" class="stab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white border border-emerald-900/15 text-emeraldDeep">Galeri Kenangan</button>
+        </div>
+
+        <!-- Tab: Papatah Sunda -->
+        <div id="stab-papatah" class="max-w-3xl mx-auto bg-emeraldDeep text-white rounded-3xl p-8 shadow-xl text-center">
+          <span class="inline-block text-xs font-bold bg-gold px-3 py-1 rounded-full mb-4">Papatah Karuhun Sunda</span>
+          <blockquote id="sepuh-quote" class="font-display text-2xl sm:text-4xl font-bold text-goldSoft mb-4 leading-snug"></blockquote>
+          <p id="sepuh-meaning" class="text-white/90 text-base sm:text-lg mb-6"></p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" onclick="nextPapatah()" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 font-bold text-sm">Berikutnya</button>
+            <button type="button" onclick="speakCurrentPapatah()" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-terra font-bold text-sm">Dengarkan</button>
+          </div>
+        </div>
+
+        <!-- Tab: Napas Sehat -->
+        <div id="stab-napas" class="hidden max-w-2xl mx-auto bg-white hc-card rounded-3xl p-8 shadow-sm border border-emerald-900/10 text-center">
+          <h3 class="font-display text-2xl font-bold text-emeraldDeep mb-2">Latihan Napas Tenang 4-4-6</h3>
+          <p class="text-sm text-slate-600 mb-6 hc-muted">Tarik napas 4 detik, tahan 4 detik, lalu hembuskan perlahan 6 detik.</p>
+          <div class="w-40 h-40 mx-auto flex items-center justify-center mb-6">
+            <div id="breath-orb" class="breath-orb w-28 h-28 rounded-full bg-forest text-white flex flex-col items-center justify-center font-bold shadow-lg">
+              <span id="breath-phase" class="text-xs">Siap</span>
+              <span id="breath-count" class="text-2xl leading-none mt-1">—</span>
+            </div>
+          </div>
+          <button type="button" id="btn-breath" onclick="toggleBreathing()" class="px-8 py-3 rounded-2xl bg-forest hover:bg-bamboo text-white font-bold shadow-md">
+            Mulai Latihan
+          </button>
+        </div>
+
+        <!-- Tab: Pasar Warga -->
+        <div id="stab-pasar" class="hidden grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+        <!-- Tab: Galeri Kenangan -->
+        <div id="stab-galeri" class="hidden grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </section>
+
+      <!-- Aspirasi & Pesan Warga -->
+      <section id="aspirasi" class="bg-sageSoft border-y border-emerald-900/10 py-14">
+        <div class="max-w-4xl mx-auto px-4">
+          <div class="text-center mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-terra">Suara Warga</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-emeraldDeep mt-1">Aspirasi & Pesan Warga</h2>
+            <p class="text-slate-700 mt-1 hc-muted">Sulit mengetik? Gunakan tombol <strong>Rekam Suara → Teks</strong> di bawah ini.</p>
+          </div>
+
+          <form onsubmit="submitCitizenAspiration(event)" class="bg-white hc-card rounded-3xl p-6 sm:p-8 shadow-sm border border-emerald-900/10 space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="asp-name" class="block font-bold text-sm mb-1.5">Nama Lengkap</label>
+                <input id="asp-name" type="text" required placeholder="Contoh: Ibu Siti / Bapak Asep" class="w-full px-4 py-3.5 rounded-xl border border-emerald-900/20 bg-cream focus:bg-white text-base" />
+              </div>
+              <div>
+                <label for="asp-topic" class="block font-bold text-sm mb-1.5">Topik Pesan</label>
+                <select id="asp-topic" class="w-full px-4 py-3.5 rounded-xl border border-emerald-900/20 bg-cream focus:bg-white text-base">
+                  <option value="Pelayanan Desa">Pelayanan Desa</option>
+                  <option value="Jalan & Lampu">Jalan & Lampu</option>
+                  <option value="Kesehatan / Posyandu">Kesehatan / Posyandu</option>
+                  <option value="Bansos">Bansos</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label for="asp-message" class="font-bold text-sm">Pesan atau Saran Anda</label>
+                <button type="button" id="btn-voice-rec" onclick="startCitizenVoice()" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs sm:text-sm transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                  <span id="lbl-voice-rec">Rekam Suara → Teks</span>
+                </button>
+              </div>
+              <textarea id="asp-message" rows="4" required placeholder="Tuliskan pesan, laporan, atau saran Anda dengan bahasa sehari-hari..." class="w-full px-4 py-3.5 rounded-xl border border-emerald-900/20 bg-cream focus:bg-white text-base"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-forest hover:bg-bamboo text-white font-bold shadow-md transition text-base">
+              Kirim Aspirasi ke Desa
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Nomor Darurat -->
+      <section class="max-w-7xl mx-auto px-4 py-14">
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700">Siaga Bersama</span>
+          <h2 class="font-display text-3xl font-bold text-emeraldDeep mt-1">Nomor Darurat & Kontak Desa</h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+          <a href="tel:112" class="bg-white hc-card rounded-2xl p-4 border-2 border-rose-200 text-center shadow-sm hover:border-rose-400 transition">
+            <div class="text-2xl font-display font-bold text-rose-700">112</div>
+            <div class="text-xs font-bold mt-1">Darurat Terpadu</div>
+          </a>
+          <a href="tel:110" class="bg-white hc-card rounded-2xl p-4 border border-emerald-900/15 text-center shadow-sm hover:border-forest transition">
+            <div class="text-2xl font-display font-bold text-emeraldDeep">110</div>
+            <div class="text-xs font-bold mt-1">Polisi</div>
+          </a>
+          <a href="tel:119" class="bg-white hc-card rounded-2xl p-4 border border-emerald-900/15 text-center shadow-sm hover:border-forest transition">
+            <div class="text-2xl font-display font-bold text-emeraldDeep">119</div>
+            <div class="text-xs font-bold mt-1">Ambulans / Medis</div>
+          </a>
+          <a href="tel:113" class="bg-white hc-card rounded-2xl p-4 border border-emerald-900/15 text-center shadow-sm hover:border-forest transition">
+            <div class="text-2xl font-display font-bold text-emeraldDeep">113</div>
+            <div class="text-xs font-bold mt-1">Pemadam Kebakaran</div>
+          </a>
+          <a href="tel:123" class="bg-white hc-card rounded-2xl p-4 border border-emerald-900/15 text-center shadow-sm hover:border-forest transition col-span-2 sm:col-span-1">
+            <div class="text-2xl font-display font-bold text-emeraldDeep">123</div>
+            <div class="text-xs font-bold mt-1">PLN (Listrik)</div>
+          </a>
+        </div>
+
+        <div id="pub-local-contacts" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- Footer (Contains SILENT 5-tap trigger on copyright text — zero hint/cursor/hover) -->
+    <footer class="bg-emeraldDeep text-white py-10 px-4 no-print">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        <div>
+          <div class="font-display text-xl font-bold text-goldSoft">Hatur nuhun parantos sumping</div>
+          <p id="pub-footer-address" class="text-xs sm:text-sm text-white/80 mt-1"></p>
+        </div>
+        <p id="silent-footer-copy" class="text-xs sm:text-sm text-white/80">© 2026 Pemerintah Desa Sindangsari, Kecamatan Cikaum, Kabupaten Subang, Jawa Barat.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 2: #view-operator-login (DEDICATED FULL-SCREEN PRIVATE LOGIN)
+  ========================================================================== -->
+  <div id="view-operator-login" class="hidden min-h-screen bg-emeraldDeep kawung-pattern flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl p-7 sm:p-9 shadow-2xl border-t-4 border-gold">
+      <div class="text-center mb-7">
+        <div id="login-logo-wrap" class="w-16 h-16 rounded-2xl bg-white border-2 border-gold/60 flex items-center justify-center mx-auto mb-4 shadow-lg overflow-hidden">
+          <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" role="img" aria-label="Logo Desa Sindangsari">
+            <rect width="64" height="64" fill="#FAF7F0"/>
+            <path d="M5 42C8 30 16 24 22 28C26 20 38 20 42 28C48 24 56 30 59 42Z" fill="#2D6A4F" opacity="0.28"/>
+            <path d="M8 31L32 14L56 31H8Z" fill="#B91C1C"/>
+            <path d="M21 29L32 17L43 29H21Z" fill="#DC2626"/>
+            <rect x="13" y="31" width="38" height="19" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.5"/>
+            <rect x="13" y="31" width="4" height="19" fill="#DC2626"/>
+            <rect x="24" y="31" width="3" height="19" fill="#DC2626"/>
+            <rect x="37" y="31" width="3" height="19" fill="#DC2626"/>
+            <rect x="47" y="31" width="4" height="19" fill="#DC2626"/>
+            <rect x="13" y="38.5" width="38" height="2.5" fill="#DC2626"/>
+            <rect x="29" y="42" width="6" height="8" rx="0.5" fill="#5C2A1E"/>
+            <rect x="10" y="50" width="44" height="5" rx="1" fill="#1F2937" stroke="#DC2626" stroke-width="1"/>
+            <circle cx="32" cy="9" r="3.2" fill="#C88A2E"/>
+          </svg>
+        </div>
+        <h1 class="font-display text-2xl font-bold text-emeraldDeep">Portal Khusus Operator</h1>
+        <p class="text-sm text-slate-600 font-medium mt-1">Pemerintah Desa Sindangsari</p>
+      </div>
+
+      <div id="login-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold text-center"></div>
+
+      <form id="operator-login-form" onsubmit="handleOperatorLogin(event)" class="space-y-4">
+        <div>
+          <label for="login-username" class="block text-sm font-bold text-ink mb-1">Username</label>
+          <input id="login-username" type="text" autocomplete="username" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-cream focus:bg-white focus:border-forest outline-none" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-sm font-bold text-ink mb-1">Password</label>
+          <div class="relative">
+            <input id="login-password" type="password" autocomplete="current-password" required class="w-full px-4 py-3 pr-12 rounded-xl border border-slate-300 bg-cream focus:bg-white focus:border-forest outline-none" />
+            <button type="button" onclick="toggleLoginPasswordEye()" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-500 hover:text-emeraldDeep" aria-label="Tampilkan atau sembunyikan password">
+              <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+        </div>
+        <button id="btn-login-submit" type="submit" class="w-full py-3.5 rounded-xl bg-emeraldDeep hover:bg-forest text-white font-bold shadow-lg transition">
+          Masuk ke Panel Operator
+        </button>
+      </form>
+
+      <div class="mt-6 text-center">
+        <button type="button" onclick="goToPublicClean()" class="text-sm font-semibold text-slate-600 hover:text-emeraldDeep transition">
+          ← Kembali ke Beranda Desa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 3: #view-operator-app (DEDICATED FULL-SCREEN CMS WORKSPACE)
+  ========================================================================== -->
+  <div id="view-operator-app" class="hidden min-h-screen bg-[#F2F4F2] flex">
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="op-sidebar" class="w-64 bg-emeraldDeep text-white shrink-0 flex flex-col justify-between transition-all duration-200 hidden lg:flex">
+      <div>
+        <div class="p-5 border-b border-white/10">
+          <div class="font-display text-lg font-bold text-goldSoft">CMS Sindangsari</div>
+          <div class="text-xs text-white/70">Panel Khusus Operator</div>
+        </div>
+        <nav class="p-3 space-y-1 text-sm font-semibold" id="op-nav-desktop">
+          <button type="button" onclick="switchOpTab('ringkasan')" data-optab="ringkasan" class="op-nav-btn w-full text-left px-4 py-2.5 rounded-xl transition bg-white/15 text-goldSoft">Ringkasan</button>
+          <button type="button" onclick="switchOpTab('berita')" data-optab="berita" class="op-nav-btn w-full text-left px-4 py-2.5 rounded-xl transition hover:bg-white/10">Berita & Update</button>
+          <button type="button" onclick="switchOpTab('latar')" data-optab="latar" class="op-nav-btn w-full text-left px-4 py-2.5 rounded-xl transition hover:bg-white/10">Latar & Tampilan</button>
+          <button type="button" onclick="switchOpTab('kilat')" data-optab="kilat" class="op-nav-btn w-full text-left px-4 py-2.5 rounded-xl transition hover:bg-white/10">Info Kilat & Pita Atas</button>
+          <button type="button" onclick="switchOpTab('agenda')" data-optab="agenda" class="op-nav-btn w-full text-left px-4 py-2.5 rounded-xl transition hover:bg-white/10">Agenda Desa</button>
+          <button type="button" onclick="switchOpTab('sotk')" data-optab="sotk" class="op-nav-btn w-full text-left px-4 py-2.5 rounded-xl transition hover:bg-white/10">SOTK & Foto Perangkat</button>
+          <button type="button" onclick="switchOpTab('aspirasi')" data-optab="aspirasi" class="op-nav-btn w-full text-left px-4 py-2.5 rounded-xl transition hover:bg-white/10">Aspirasi Warga</button>
+          <button type="button" onclick="switchOpTab('pengaturan')" data-optab="pengaturan" class="op-nav-btn w-full text-left px-4 py-2.5 rounded-xl transition hover:bg-white/10">Pengaturan & Keamanan</button>
+        </nav>
+      </div>
+      <div class="p-4 border-t border-white/10 text-xs text-white/60">
+        Sesi otomatis keluar setelah 30 menit tidak aktif.
+      </div>
+    </aside>
+
+    <!-- Main Operator Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="bg-white border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleOpSidebar()" class="p-2 rounded-lg bg-sageSoft text-emeraldDeep hover:bg-emerald-100" aria-label="Menu Samping">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <div class="text-sm font-bold text-emeraldDeep">Operator: <span id="op-active-user">operator</span></div>
+            <div id="op-live-clock" class="text-xs text-slate-500">WIB</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="previewPublicSite()" class="px-3.5 py-2 rounded-xl bg-sageSoft hover:bg-emerald-100 text-emeraldDeep text-xs sm:text-sm font-bold transition">
+            Lihat Web Publik
+          </button>
+          <button type="button" onclick="operatorLogout()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition">
+            Keluar
+          </button>
+        </div>
+      </header>
+
+      <!-- Operator Tab Content -->
+      <main class="p-4 sm:p-6 flex-1 overflow-y-auto">
+        <div id="op-content-area" class="max-w-6xl mx-auto"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SHARED MODALS (Article Reader, SOTK Detail, Cropper, Preview, Confirm)
+  ========================================================================== -->
+
+  <!-- Article Reader Modal (Public & Preview) -->
+  <div id="modal-article" class="hidden fixed inset-0 z-[80] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      <button type="button" onclick="closeModal('modal-article')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sageSoft hover:bg-emerald-100 text-emeraldDeep font-bold">✕</button>
+      <div id="modal-article-body"></div>
+    </div>
+  </div>
+
+  <!-- SOTK Read-Only Profile Modal -->
+  <div id="modal-sotk-read" class="hidden fixed inset-0 z-[80] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative text-center">
+      <button type="button" onclick="closeModal('modal-sotk-read')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sageSoft font-bold">✕</button>
+      <div id="modal-sotk-read-body"></div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox -->
+  <div id="modal-lightbox" onclick="closeModal('modal-lightbox')" class="hidden fixed inset-0 z-[85] bg-black/85 flex items-center justify-center p-4">
+    <div class="max-w-3xl w-full text-center">
+      <div id="lightbox-content"></div>
+      <p id="lightbox-caption" class="text-white font-bold mt-3"></p>
+    </div>
+  </div>
+
+  <!-- Circular Photo Crop Modal (Operator SOTK) -->
+  <div id="modal-crop" class="hidden fixed inset-0 z-[90] bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="font-display text-xl font-bold text-emeraldDeep mb-1">Atur & Pangkas Foto</h3>
+      <p class="text-xs text-slate-600 mb-4">Atur posisi dan perbesaran agar wajah berada di tengah lingkaran.</p>
+      <div class="flex justify-center mb-4">
+        <canvas id="crop-canvas" width="240" height="240" class="rounded-full border-4 border-forest bg-sageSoft shadow-md"></canvas>
+      </div>
+      <div class="space-y-3 text-sm mb-5">
+        <div>
+          <label class="font-bold flex justify-between"><span>Perbesar (Zoom)</span><span id="crop-zoom-val">1.0x</span></label>
+          <input id="crop-zoom" type="range" min="1" max="3" step="0.05" value="1" oninput="drawCropCanvas()" class="w-full accent-forest" />
+        </div>
+        <div>
+          <label class="font-bold">Geser Kiri / Kanan</label>
+          <input id="crop-x" type="range" min="-150" max="150" step="2" value="0" oninput="drawCropCanvas()" class="w-full accent-forest" />
+        </div>
+        <div>
+          <label class="font-bold">Geser Atas / Bawah</label>
+          <input id="crop-y" type="range" min="-150" max="150" step="2" value="0" oninput="drawCropCanvas()" class="w-full accent-forest" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-crop')" class="px-4 py-2 rounded-xl bg-slate-100 font-bold text-sm">Batal</button>
+        <button type="button" onclick="saveCroppedSOTKPhoto()" class="px-5 py-2 rounded-xl bg-forest text-white font-bold text-sm">Simpan Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-[95] bg-black/65 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <h3 id="confirm-title" class="font-display text-xl font-bold text-emeraldDeep mb-2">Konfirmasi</h3>
+      <p id="confirm-msg" class="text-sm text-slate-600 mb-6"></p>
+      <div class="flex justify-center gap-3">
+        <button type="button" onclick="closeModal('modal-confirm')" class="px-5 py-2 rounded-xl bg-slate-100 font-bold text-sm">Batal</button>
+        <button type="button" id="confirm-ok-btn" class="px-5 py-2 rounded-xl bg-rose-600 text-white font-bold text-sm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-2xl bg-emeraldDeep text-white text-sm font-bold shadow-2xl border border-gold"></div>
+
+  <!-- =========================================================================
+       JAVASCRIPT: PURE SHA-256, STATE, ISOLATED VIEWS, CMS CRUD, ACCESSIBILITY
+  ========================================================================== -->
+  <script>
+    /* ---------- PURE-JS SHA-256 (Works on file://, iframe, HTTP) ---------- */
+    function sha256(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      const lengthProperty = 'length';
+      let i, j, result = '';
+      const words = [];
+      const asciiBitLength = ascii[lengthProperty] * 8;
+      let hash = sha256.h = sha256.h || [];
+      const k = sha256.k = sha256.k || [];
+      let primeCounter = k[lengthProperty];
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += '\x80';
+      while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+      for (i = 0; i < ascii[lengthProperty]; i++) {
+        j = ascii.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+      words[words[lengthProperty]] = (asciiBitLength);
+      for (j = 0; j < words[lengthProperty];) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash;
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ ((~e) & hash[6])) +
+            k[i] +
+            (w[i] = (i < 16) ? w[i] : (
+              w[i - 16] +
+              (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+              w[i - 7] +
+              (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    /* ---------- CONSTANTS & DEFAULT DATA ---------- */
+    const LS_KEY = 'sindangsari_portal_v4';
+    const A11Y_KEY = 'sindangsari_a11y_v4';
+    const SESSION_KEY = 'sindangsari_op_session';
+    const IDLE_LIMIT_MS = 30 * 60 * 1000;
+
+    // Default credentials hashed via pure-JS SHA-256 (user: operator, pass: DesaSari2026)
+    const DEFAULT_AUTH = {
+      username: 'operator',
+      passwordHash: sha256('DesaSari2026')
+    };
+
+    function getDefaultData() {
+      return {
+        auth: { ...DEFAULT_AUTH },
+        settings: {
+          villageName: 'Desa Sindangsari',
+          address: 'Desa Sindangsari, Kecamatan Cikaum, Kabupaten Subang, Jawa Barat',
+          openHour: 8,
+          closeHour: 15,
+          waNumber: '',
+          contactPuskesmas: '',
+          contactBhabin: '',
+          contactBabinsa: ''
+        },
+        banner: {
+          active: false,
+          tone: 'hijau',
+          text: 'Selamat datang di Portal Resmi Desa Sindangsari',
+          detail: 'Pelayanan administrasi hari kerja pukul 08.00 – 15.00 WIB.'
+        },
+        logo: {
+          preset: 'kantor',   // kantor | perisai | gunung
+          customImage: '',    // Diisi otomatis saat operator mengunggah file logo
+          customMeta: '',
+          shape: 'rounded',   // rounded | circle | plain
+          useAsFavicon: true,
+          altText: 'Logo Pemerintah Desa Sindangsari'
+        },
+        backdrop: {
+          placement: 'below', // below | underlay | both
+          preset: 'sawah',    // sawah | kawung | gunung | krem | malam
+          customPhoto: '',
+          customMeta: '',
+          height: 180,        // 130 | 180 | 240
+          position: 'center', // top | center | bottom
+          scrim: 45,          // 0 - 85 (%)
+          blur: 0,            // 0 - 8 (px)
+          stability: 'static', // static | fixed
+          title: 'Wilujeng Sumping di Portal Resmi Desa Sindangsari — Guyub Rukun, Melayani Sepenuh Hati',
+          subtitle: 'Kecamatan Cikaum, Kabupaten Subang, Jawa Barat',
+          showBadges: true
+        },
+        ticker: [
+          { id: 't1', text: 'Informasi: Pelayanan surat keterangan di Kantor Desa Sindangsari buka Senin–Jumat pukul 08.00–15.00 WIB.' },
+          { id: 't2', text: 'Posyandu & Cek Kesehatan Lansia dilaksanakan sesuai jadwal rutin dusun masing-masing.' },
+          { id: 't3', text: 'Waspada penipuan mengatasnamakan bantuan desa. Konfirmasi selalu melalui Kantor Desa.' }
+        ],
+        news: [
+          {
+            id: 'n1',
+            title: 'Informasi Layanan Posyandu & Cek Kesehatan Lansia',
+            category: 'Kesehatan',
+            author: 'Pemerintah Desa',
+            date: '2026-12-20',
+            summary: 'Contoh informasi: Pemeriksaan tekanan darah, gula darah ringan, dan pembagian makanan tambahan bagi lansia dan balita.',
+            content: '<p>Contoh informasi desa untuk masyarakat Sindangsari. Kegiatan <strong>Posyandu dan cek kesehatan lansia</strong> dilaksanakan secara berkala di balai desa dan pos dusun.</p><ul><li>Membawa KTP atau Kartu Keluarga</li><li>Datang lebih pagi agar tidak antre</li><li>Gratis untuk seluruh warga Desa Sindangsari</li></ul><blockquote>"Sehat itu harta paling berharga untuk terus guyub bersama keluarga."</blockquote>',
+            photo: '',
+            pinned: true,
+            status: 'Tayang'
+          },
+          {
+            id: 'n2',
+            title: 'Ajakan Kerja Bakti & Jumat Bersih Lingkungan',
+            category: 'Pembangunan',
+            author: 'Pemerintah Desa',
+            date: '2026-12-18',
+            summary: 'Contoh informasi: Mari bersama menjaga kebersihan saluran air dan jalan lingkungan di seluruh wilayah dusun.',
+            content: '<p>Pemerintah Desa Sindangsari mengajak seluruh warga untuk berpartisipasi dalam kegiatan <strong>Jumat Bersih</strong> di wilayah masing-masing.</p><p>Saluran air yang lancar membantu mencegah genangan saat musim hujan tiba.</p>',
+            photo: '',
+            pinned: false,
+            status: 'Tayang'
+          },
+          {
+            id: 'n3',
+            title: 'Panduan Persiapan Berkas Layanan Administrasi',
+            category: 'Pengumuman',
+            author: 'Kasi Pelayanan',
+            date: '2026-12-15',
+            summary: 'Contoh informasi: Sebelum datang ke kantor desa, warga dapat mengecek syarat surat pada menu Layanan.',
+            content: '<p>Untuk mempercepat proses pembuatan surat keterangan di Kantor Desa Sindangsari, mohon pastikan berkas seperti <strong>KTP, KK, dan pengantar RT/RW</strong> sudah disiapkan dari rumah.</p>',
+            photo: '',
+            pinned: false,
+            status: 'Tayang'
+          },
+          {
+            id: 'n4',
+            title: 'Informasi Musyawarah Desa Rencana Kegiatan',
+            category: 'Budaya',
+            author: 'Sekretaris Desa',
+            date: '2026-12-10',
+            summary: 'Contoh informasi: Musyawarah desa melibatkan perwakilan dusun, tokoh masyarakat, dan pengurus BPD.',
+            content: '<p>Contoh berita: Pemerintah Desa membuka ruang aspirasi warga sebelum pelaksanaan Musyawarah Desa. Warga juga dapat menitipkan usulan melalui formulir <strong>Aspirasi</strong> di portal ini.</p>',
+            photo: '',
+            pinned: false,
+            status: 'Tayang'
+          }
+        ],
+        agendas: [
+          { id: 'ag1', title: 'Posyandu & Cek Kesehatan Lansia', date: 'Rabu, Minggu ke-1', time: '08.30 WIB', location: 'Balai Desa Sindangsari', pj: 'Kasi Kesejahteraan', desc: 'Pemeriksaan kesehatan rutin dan pembagian makanan tambahan (jadwal contoh).' },
+          { id: 'ag2', title: 'Jumat Bersih / Kerja Bakti', date: 'Setiap Jumat', time: '07.00 WIB', location: 'Seluruh Dusun', pj: 'Para Kepala Dusun', desc: 'Membersihkan saluran air dan bahu jalan lingkungan (jadwal contoh).' },
+          { id: 'ag3', title: 'Pelayanan Surat Terpadu', date: 'Senin – Jumat', time: '08.00 – 15.00 WIB', location: 'Kantor Desa Sindangsari', pj: 'Kasi Pelayanan', desc: 'Pembuatan surat keterangan domisili, usaha, SKTM, dan pengantar lainnya.' }
+        ],
+        sotk: [
+          { id: 's-kades', name: 'Saepudin', role: 'Kepala Desa', unit: 'Pimpinan', phone: '', tupoksi: 'Memimpin penyelenggaraan pemerintahan desa, pembangunan, pembinaan, dan pemberdayaan masyarakat.', photo: '' },
+          { id: 's-sekdes', name: 'Suryana', role: 'Sekretaris Desa', unit: 'Sekretariat', phone: '', tupoksi: 'Membantu Kepala Desa dalam administrasi pemerintahan, tata naskah, dan koordinasi antar perangkat.', photo: '' },
+          { id: 's-kaur-tu', name: 'Belum Diisi', role: 'Kaur Tata Usaha & Umum', unit: 'Kaur', phone: '', tupoksi: 'Mengelola arsip, surat menyurat, perlengkapan, serta layanan umum balai desa.', photo: '' },
+          { id: 's-kaur-keu', name: 'Belum Diisi', role: 'Kaur Keuangan', unit: 'Kaur', phone: '', tupoksi: 'Melaksanakan administrasi keuangan, penatausahaan, dan pelaporan anggaran desa.', photo: '' },
+          { id: 's-kaur-ren', name: 'Belum Diisi', role: 'Kaur Perencanaan', unit: 'Kaur', phone: '', tupoksi: 'Menyusun rencana anggaran pendapatan dan belanja desa serta memantau kegiatan pembangunan.', photo: '' },
+          { id: 's-kasi-pem', name: 'Belum Diisi', role: 'Kasi Pemerintahan', unit: 'Kasi', phone: '', tupoksi: 'Mengurus administrasi kependudukan, pertanahan, serta ketenteraman dan ketertiban masyarakat.', photo: '' },
+          { id: 's-kasi-kes', name: 'Belum Diisi', role: 'Kasi Kesejahteraan', unit: 'Kasi', phone: '', tupoksi: 'Melaksanakan pembangunan sarana prasarana serta kegiatan sosial, budaya, dan kesehatan warga.', photo: '' },
+          { id: 's-kasi-pel', name: 'Wisnu Ramadan', role: 'Kasi Pelayanan', unit: 'Kasi', phone: '', tupoksi: 'Memberikan penyuluhan, motivasi, serta pelayanan surat keterangan bagi seluruh warga.', photo: '' },
+          { id: 's-kadus-1', name: 'Belum Diisi', role: 'Kepala Dusun Pabuaran', unit: 'Kadus', phone: '', tupoksi: 'Membina ketenteraman dan membantu pelaksanaan tugas Kepala Desa di wilayah Dusun Pabuaran.', photo: '' },
+          { id: 's-kadus-2', name: 'Belum Diisi', role: 'Kepala Dusun Krajan Selatan', unit: 'Kadus', phone: '', tupoksi: 'Membina ketenteraman dan membantu pelaksanaan tugas Kepala Desa di wilayah Dusun Krajan Selatan.', photo: '' },
+          { id: 's-kadus-3', name: 'Belum Diisi', role: 'Kepala Dusun Bongas', unit: 'Kadus', phone: '', tupoksi: 'Membina ketenteraman dan membantu pelaksanaan tugas Kepala Desa di wilayah Dusun Bongas.', photo: '' }
+        ],
+        aspirations: []
+      };
+    }
+
+    const SERVICES_STATIC = [
+      { id: 'domisili', title: 'Surat Keterangan Domisili', reqs: ['Fotokopi KTP pemohon', 'Fotokopi Kartu Keluarga (KK)', 'Pengantar RT/RW'] },
+      { id: 'sku', title: 'Surat Keterangan Usaha (SKU)', reqs: ['Fotokopi KTP & KK', 'Pengantar RT/RW', 'Jenis & lokasi usaha'] },
+      { id: 'sktm', title: 'Surat Keterangan Tidak Mampu (SKTM)', reqs: ['Fotokopi KTP & KK', 'Pengantar RT/RW', 'Keperluan pengajuan'] },
+      { id: 'nikah', title: 'Pengantar Nikah', reqs: ['Fotokopi KTP & KK calon', 'Fotokopi akta kelahiran', 'Pengantar RT/RW', 'Pas foto terbaru'] },
+      { id: 'lahirmati', title: 'Kelahiran / Kematian', reqs: ['Surat keterangan Bidan/RS', 'Fotokopi KTP pelapor & saksi', 'Fotokopi KK'] },
+      { id: 'pindah', title: 'Keterangan Pindah / Tanah', reqs: ['Fotokopi KTP & KK', 'Pengantar RT/RW', 'Bukti pendukung (bila tanah)'] }
+    ];
+
+    const PAPATAH_LIST = [
+      { q: 'Silih asah, silih asih, silih asuh', m: 'Saling mengajari, saling mengasihi dengan tulus, dan saling menjaga satu sama lain.' },
+      { q: 'Cai karacak ninggang batu laun-laun jadi dekok', m: 'Ketekunan dan kesabaran sedikit demi sedikit akan membuahkan hasil.' },
+      { q: 'Kudu nulung kanu butuh, nalang kanu susah', m: 'Biasakan menolong sesama yang sedang membutuhkan bantuan.' },
+      { q: 'Hade gogog hade tagog', m: 'Berbudi bahasa baik dan bersikap santun terhadap siapa pun.' }
+    ];
+
+    const PASAR_WARGA = [
+      { name: 'Beras Pulen Sawah (Contoh)', seller: 'Petani Dusun Pabuaran', price: 'Rp 14.000 / kg' },
+      { name: 'Keripik Pisang Rumahan (Contoh)', seller: 'Ibu Warga Krajan Selatan', price: 'Rp 12.000' },
+      { name: 'Anyaman Bambu (Contoh)', seller: 'Pengrajin Dusun Bongas', price: 'Rp 30.000' },
+      { name: 'Kue Tradisional (Contoh)', seller: 'Dapur Warga Sindangsari', price: 'Rp 10.000' }
+    ];
+
+    const GALERI_KENANGAN = [
+      { title: 'Hamparan Sawah Pagi', bg: '#D8F3DC', accent: '#1B4D3E' },
+      { title: 'Suasana Balai Desa', bg: '#FDF4E3', accent: '#B45309' },
+      { title: 'Kegiatan Posyandu Warga', bg: '#E0F2FE', accent: '#0369A1' },
+      { title: 'Gotong Royong Lingkungan', bg: '#ECF3EE', accent: '#2D6A4F' }
+    ];
+
+    /* ---------- STATE ---------- */
+    let db = loadDB();
+    let newsFilter = 'Semua';
+    let papatahIdx = 0;
+    let breathTimer = null;
+    let activeOpTab = 'ringkasan';
+    let failedAttempts = 0;
+    let lockUntil = 0;
+    let lockInterval = null;
+    let idleTimer = null;
+    let footerTaps = [];
+    let cropTargetId = null;
+    let cropImg = null;
+    let confirmAction = null;
+    let editingNewsId = null;
+    let editingNewsPhoto = '';
+    let editingAgendaId = null;
+    let editingSOTKId = null;
+    let heroMoodOverride = 'auto';
+
+    const LOGO_PRESETS = {
+      kantor: {
+        label: 'Gedung Kantor Desa',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" fill="#FAF7F0"/>
+          <path d="M5 42C8 30 16 24 22 28C26 20 38 20 42 28C48 24 56 30 59 42Z" fill="#2D6A4F" opacity="0.28"/>
+          <path d="M8 31L32 14L56 31H8Z" fill="#B91C1C"/>
+          <path d="M21 29L32 17L43 29H21Z" fill="#DC2626"/>
+          <rect x="13" y="31" width="38" height="19" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.5"/>
+          <rect x="13" y="31" width="4" height="19" fill="#DC2626"/>
+          <rect x="24" y="31" width="3" height="19" fill="#DC2626"/>
+          <rect x="37" y="31" width="3" height="19" fill="#DC2626"/>
+          <rect x="47" y="31" width="4" height="19" fill="#DC2626"/>
+          <rect x="13" y="38.5" width="38" height="2.5" fill="#DC2626"/>
+          <rect x="29" y="42" width="6" height="8" rx="0.5" fill="#5C2A1E"/>
+          <rect x="10" y="50" width="44" height="5" rx="1" fill="#1F2937" stroke="#DC2626" stroke-width="1"/>
+          <circle cx="32" cy="9" r="3.2" fill="#C88A2E"/>
+        </svg>`
+      },
+      perisai: {
+        label: 'Perisai Resmi Desa',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <path d="M32 4L54 12V30C54 45 44 55 32 60C20 55 10 45 10 30V12L32 4Z" fill="#12352A" stroke="#C88A2E" stroke-width="3"/>
+          <path d="M32 9L49 15.5V30C49 41.5 41 49.5 32 54C23 49.5 15 41.5 15 30V15.5L32 9Z" fill="#1B4D3E"/>
+          <path d="M32 14L33.8 18.5H38.5L34.7 21.3L36.1 25.8L32 23L27.9 25.8L29.3 21.3L25.5 18.5H30.2L32 14Z" fill="#FDE68A"/>
+          <path d="M19 37L32 27L45 37H19Z" fill="#DC2626" stroke="#FAF7F0" stroke-width="1.2"/>
+          <rect x="23" y="37" width="18" height="10" fill="#FAF7F0" stroke="#C88A2E" stroke-width="1.2"/>
+          <rect x="29.5" y="40.5" width="5" height="6.5" fill="#7F1D1D"/>
+          <path d="M19 24C16 32 17 40 22 47" stroke="#E8B968" stroke-width="2" stroke-linecap="round"/>
+          <path d="M45 24C48 32 47 40 42 47" stroke="#E8B968" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      gunung: {
+        label: 'Alam Priangan (Lama)',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" fill="#1B4D3E"/>
+          <path d="M8 46L24 20L35 37L43 27L56 46H8Z" fill="#2D6A4F" stroke="#FAF7F0" stroke-width="2"/>
+          <path d="M19 46V37L32 29L45 37V46H19Z" fill="#FDF4E3" stroke="#C88A2E" stroke-width="2"/>
+          <path d="M28 46V40H36V46" fill="#B45309"/>
+          <path d="M12 16C16 21 17 28 16 34M52 16C48 21 47 28 48 34" stroke="#E8B968" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      }
+    };
+
+    const BACKDROP_PRESETS = {
+      sawah: {
+        label: 'Hamparan Sawah Priangan',
+        textLight: true,
+        bg: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Crect width='1200' height='300' fill='%232D6A4F'/%3E%3Cpath d='M0,120 Q300,60 600,110 T1200,90 L1200,300 L0,300 Z' fill='%231E4D3B'/%3E%3Cpath d='M0,185 Q280,140 620,195 T1200,165 L1200,300 L0,300 Z' fill='%231B4332'/%3E%3Cpath d='M0,235 Q350,205 700,245 T1200,220 L1200,300 L0,300 Z' fill='%2312352A'/%3E%3Cpath d='M0,185 Q280,140 620,195 T1200,165' fill='none' stroke='%23C88A2E' stroke-width='2' stroke-opacity='0.45'/%3E%3C/svg%3E")`
+      },
+      kawung: {
+        label: 'Motif Kawung Halus',
+        textLight: true,
+        bg: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E4D3B'/%3E%3Cg fill='none' stroke='%23C88A2E' stroke-opacity='0.28' stroke-width='1.5'%3E%3Ccircle cx='16' cy='16' r='14'/%3E%3Ccircle cx='48' cy='16' r='14'/%3E%3Ccircle cx='16' cy='48' r='14'/%3E%3Ccircle cx='48' cy='48' r='14'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3C/svg%3E")`
+      },
+      gunung: {
+        label: 'Siluet Bale Desa & Gunung',
+        textLight: true,
+        bg: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23335C67'/%3E%3Cstop offset='1' stop-color='%231E4D3B'/%3E%3C/linearGradient%3E%3Crect width='1200' height='300' fill='url(%23g)'/%3E%3Cpath d='M0,220 L220,95 L420,190 L690,70 L950,185 L1200,115 L1200,300 L0,300 Z' fill='%2312352A' fill-opacity='0.8'/%3E%3Cpath d='M520,240 L600,195 L680,240 L680,300 L520,300 Z' fill='%23C88A2E' fill-opacity='0.35'/%3E%3C/svg%3E")`
+      },
+      krem: {
+        label: 'Krem Hangat Minimalis',
+        textLight: false,
+        bg: `linear-gradient(135deg, #F7F3EA 0%, #EDE4D3 50%, #E6EDE6 100%)`
+      },
+      malam: {
+        label: 'Malam Teduh Tatar Sunda',
+        textLight: true,
+        bg: `linear-gradient(135deg, #091B15 0%, #12352A 55%, #1E4D3B 100%)`
+      }
+    };
+
+    function getDefaultBackdrop() {
+      return getDefaultData().backdrop;
+    }
+
+    function getDefaultLogo() {
+      return getDefaultData().logo;
+    }
+
+    function renderLogoMarkup(logoCfg, altFallback = 'Logo Desa Sindangsari') {
+      const cfg = Object.assign(getDefaultLogo(), logoCfg || {});
+      if (cfg.customImage) {
+        return `<img src="${cfg.customImage}" alt="${escapeHTML(cfg.altText || altFallback)}" class="w-full h-full object-contain ${cfg.shape === 'plain' ? '' : 'p-0.5'}" />`;
+      }
+      const preset = LOGO_PRESETS[cfg.preset] || LOGO_PRESETS.kantor;
+      return preset.svg.replace('<svg ', '<svg class="w-full h-full" role="img" aria-label="' + escapeHTML(cfg.altText || altFallback) + '" ');
+    }
+
+    function applySiteLogo() {
+      const cfg = Object.assign(getDefaultLogo(), db.logo || {});
+      const pubBox = document.getElementById('pub-logo-wrap');
+      const loginBox = document.getElementById('login-logo-wrap');
+      const html = renderLogoMarkup(cfg);
+
+      if (pubBox) {
+        const shapeCls = cfg.shape === 'circle'
+          ? 'w-11 h-11 rounded-full bg-white border-2 border-gold flex items-center justify-center shadow-md shrink-0 overflow-hidden'
+          : (cfg.shape === 'plain'
+            ? 'w-12 h-11 flex items-center justify-center shrink-0 overflow-hidden'
+            : 'w-11 h-11 rounded-xl bg-white border border-gold/50 flex items-center justify-center shadow-md shrink-0 overflow-hidden');
+        pubBox.className = shapeCls;
+        pubBox.innerHTML = html;
+      }
+
+      if (loginBox) {
+        const loginShapeCls = cfg.shape === 'circle'
+          ? 'w-16 h-16 rounded-full bg-white border-2 border-gold flex items-center justify-center mx-auto mb-4 shadow-lg overflow-hidden'
+          : (cfg.shape === 'plain'
+            ? 'w-20 h-16 flex items-center justify-center mx-auto mb-4 overflow-hidden'
+            : 'w-16 h-16 rounded-2xl bg-white border-2 border-gold/60 flex items-center justify-center mx-auto mb-4 shadow-lg overflow-hidden');
+        loginBox.className = loginShapeCls;
+        loginBox.innerHTML = html;
+      }
+
+      // Sync browser tab favicon
+      const fav = document.getElementById('site-favicon');
+      if (fav) {
+        if (cfg.useAsFavicon !== false) {
+          if (cfg.customImage) {
+            fav.removeAttribute('type');
+            fav.href = cfg.customImage;
+          } else {
+            const preset = LOGO_PRESETS[cfg.preset] || LOGO_PRESETS.kantor;
+            fav.type = 'image/svg+xml';
+            fav.href = `data:image/svg+xml,${encodeURIComponent(preset.svg.trim())}`;
+          }
+        } else {
+          fav.href = '';
+        }
+      }
+    }
+
+    function setHeroMoodOverride(val) {
+      heroMoodOverride = val;
+      tickClock();
+    }
+
+    function applyCompactBackdrop() {
+      const cfg = Object.assign(getDefaultBackdrop(), db.backdrop || {});
+      const section = document.getElementById('compact-backdrop');
+      const bgLayer = document.getElementById('compact-backdrop-bg');
+      const scrimLayer = document.getElementById('compact-backdrop-scrim');
+      const underlay = document.getElementById('hero-underlay');
+      if (!section || !bgLayer || !scrimLayer || !underlay) return;
+
+      const preset = BACKDROP_PRESETS[cfg.preset] || BACKDROP_PRESETS.sawah;
+      const bgValue = cfg.customPhoto ? `url("${cfg.customPhoto}")` : preset.bg;
+      const isLightText = cfg.customPhoto ? true : preset.textLight;
+
+      const showBelow = cfg.placement === 'below' || cfg.placement === 'both';
+      const showUnder = cfg.placement === 'underlay' || cfg.placement === 'both';
+      section.classList.toggle('hidden', !showBelow);
+      underlay.classList.toggle('hidden', !showUnder);
+
+      underlay.style.backgroundImage = bgValue;
+      underlay.style.backgroundPosition = cfg.position || 'center';
+      underlay.style.opacity = showUnder ? '0.32' : '0';
+
+      section.style.minHeight = `${Number(cfg.height) || 180}px`;
+      bgLayer.style.backgroundImage = bgValue;
+      bgLayer.style.backgroundPosition = cfg.position || 'center';
+      bgLayer.style.filter = Number(cfg.blur) > 0 ? `blur(${cfg.blur}px)` : 'none';
+      bgLayer.style.transform = Number(cfg.blur) > 0 ? 'scale(1.04)' : 'translateZ(0)';
+      bgLayer.classList.toggle('backdrop-fixed-desktop', cfg.stability === 'fixed');
+      bgLayer.classList.toggle('backdrop-static-layer', cfg.stability !== 'fixed');
+
+      const scrimAlpha = (Number(cfg.scrim) || 0) / 100;
+      scrimLayer.style.background = isLightText
+        ? `rgba(18, 53, 42, ${scrimAlpha})`
+        : `rgba(255, 255, 255, ${Math.min(0.45, scrimAlpha * 0.5)})`;
+
+      const titleEl = document.getElementById('compact-backdrop-title');
+      const subEl = document.getElementById('compact-backdrop-sub');
+      const badgesEl = document.getElementById('compact-backdrop-badges');
+      titleEl.textContent = cfg.title || '';
+      subEl.textContent = cfg.subtitle || '';
+      titleEl.className = `font-display text-xl sm:text-2xl lg:text-3xl font-bold leading-snug ${isLightText ? 'text-white drop-shadow' : 'text-emeraldDeep'}`;
+      subEl.className = `text-xs sm:text-sm font-medium mt-1 ${isLightText ? 'text-white/90' : 'text-slate-700'}`;
+      badgesEl.classList.toggle('hidden', !cfg.showBadges);
+    }
+
+    function loadDB() {
+      const def = getDefaultData();
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign({}, def, parsed);
+        merged.auth = Object.assign({}, def.auth, parsed.auth || {});
+        merged.settings = Object.assign({}, def.settings, parsed.settings || {});
+        merged.banner = Object.assign({}, def.banner, parsed.banner || {});
+        merged.logo = Object.assign({}, def.logo, parsed.logo || {});
+        if (parsed.backdrop && parsed.backdrop.preset === 'kantor' && !parsed.backdrop.customPhoto) {
+          merged.backdrop = Object.assign({}, def.backdrop);
+        } else {
+          merged.backdrop = Object.assign({}, def.backdrop, parsed.backdrop || {});
+        }
+        return merged;
+      } catch (e) {
+        return def;
+      }
+    }
+
+    function saveDB() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(db));
+        return true;
+      } catch (e) {
+        showToast('Penyimpanan browser penuh. Kurangi ukuran/jumlah foto.', true);
+        return false;
+      }
+    }
+
+    function showToast(msg, isWarn = false) {
+      const el = document.getElementById('app-toast');
+      el.textContent = msg;
+      el.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-2xl text-sm font-bold shadow-2xl border ${isWarn ? 'bg-terra border-goldSoft text-white' : 'bg-emeraldDeep border-gold text-white'}`;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function askConfirm(title, msg, onYes) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = msg;
+      confirmAction = onYes;
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        closeModal('modal-confirm');
+        if (confirmAction) confirmAction();
+      };
+      openModal('modal-confirm');
+    }
+
+    function getInitials(name) {
+      if (!name || name === 'Belum Diisi') return 'DS';
+      return name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let activeArticleText = '';
+
+    /* ---------- VIEW ROUTING (3 STRICTLY ISOLATED VIEWS) ---------- */
+    function showOnlyView(viewId) {
+      document.getElementById('view-public').classList.toggle('hidden', viewId !== 'public');
+      document.getElementById('view-operator-login').classList.toggle('hidden', viewId !== 'login');
+      document.getElementById('view-operator-app').classList.toggle('hidden', viewId !== 'operator');
+      if (viewId === 'public') {
+        document.getElementById('session-return-pill').classList.toggle('hidden', !isSessionValid());
+        renderAllPublic();
+      }
+      if (viewId === 'login') {
+        applySiteLogo();
+      }
+      if (viewId === 'operator') {
+        resetIdleTimer();
+        document.getElementById('op-active-user').textContent = getSessionUser() || 'operator';
+        renderOperatorTab();
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function isSessionValid() {
+      try {
+        const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+        if (!s || !s.token) return false;
+        if (Date.now() - s.lastActive > IDLE_LIMIT_MS) {
+          sessionStorage.removeItem(SESSION_KEY);
+          return false;
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getSessionUser() {
+      try {
+        const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+        return s ? s.user : '';
+      } catch (e) { return ''; }
+    }
+
+    function resetIdleTimer() {
+      clearTimeout(idleTimer);
+      if (!isSessionValid()) return;
+      try {
+        const s = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+        s.lastActive = Date.now();
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      } catch (e) {}
+      idleTimer = setTimeout(() => {
+        if (isSessionValid()) {
+          sessionStorage.removeItem(SESSION_KEY);
+          showToast('Sesi operator berakhir karena tidak aktif 30 menit.', true);
+          goToPublicClean();
+        }
+      }, IDLE_LIMIT_MS);
+    }
+
+    ['click', 'keydown', 'mousemove', 'touchstart'].forEach(ev => {
+      document.addEventListener(ev, () => {
+        if (!document.getElementById('view-operator-app').classList.contains('hidden')) {
+          resetIdleTimer();
+        }
+      }, { passive: true });
+    });
+
+    function checkSecretRoute() {
+      const h = (location.hash || '').toLowerCase();
+      const sp = new URLSearchParams(location.search);
+      const isSecret = ['#operator', '#admin', '#masuk'].includes(h) || sp.get('akses') === 'operator' || sp.get('panel') === 'operator';
+      if (isSecret) {
+        if (isSessionValid()) showOnlyView('operator');
+        else showOnlyView('login');
+      } else {
+        showOnlyView('public');
+      }
+    }
+
+    function triggerOperatorEntry() {
+      if (isSessionValid()) showOnlyView('operator');
+      else showOnlyView('login');
+    }
+
+    function enterOperatorWorkspace() {
+      if (isSessionValid()) showOnlyView('operator');
+      else showOnlyView('login');
+    }
+
+    function previewPublicSite() {
+      showOnlyView('public');
+    }
+
+    function goToPublicClean() {
+      try { history.replaceState(null, '', location.pathname); } catch (e) { location.hash = ''; }
+      showOnlyView('public');
+    }
+
+    function operatorLogout() {
+      sessionStorage.removeItem(SESSION_KEY);
+      clearTimeout(idleTimer);
+      goToPublicClean();
+      showToast('Anda telah keluar dari Panel Operator.');
+    }
+
+    // Trigger 2: Ctrl+Shift+L or Cmd+Shift+L outside inputs
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        ['modal-article', 'modal-sotk-read', 'modal-lightbox', 'modal-crop', 'modal-confirm'].forEach(closeModal);
+      }
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        triggerOperatorEntry();
+      }
+    });
+
+    // Trigger 3: Silent 5-tap within 2.5s on plain footer copyright
+    document.getElementById('silent-footer-copy').addEventListener('click', () => {
+      const now = Date.now();
+      footerTaps = footerTaps.filter(t => now - t < 2500);
+      footerTaps.push(now);
+      if (footerTaps.length >= 5) {
+        footerTaps = [];
+        triggerOperatorEntry();
+      }
+    });
+
+    window.addEventListener('hashchange', checkSecretRoute);
+
+    /* ---------- LOGIN LOGIC (PURE SHA-256 + 30s LOCKOUT) ---------- */
+    function toggleLoginPasswordEye() {
+      const inp = document.getElementById('login-password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleOperatorLogin(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('login-error-box');
+      if (Date.now() < lockUntil) return;
+
+      const u = document.getElementById('login-username').value.trim();
+      const p = document.getElementById('login-password').value;
+      const pHash = sha256(p);
+
+      if (u === db.auth.username && pHash === db.auth.passwordHash) {
+        failedAttempts = 0;
+        errBox.classList.add('hidden');
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+          user: u,
+          token: sha256(u + Date.now()),
+          lastActive: Date.now()
+        }));
+        document.getElementById('login-password').value = '';
+        showOnlyView('operator');
+      } else {
+        failedAttempts++;
+        if (failedAttempts >= 5) {
+          lockUntil = Date.now() + 30000;
+          startLockoutCountdown();
+        } else {
+          errBox.textContent = 'Username atau password tidak sesuai.';
+          errBox.classList.remove('hidden');
+        }
+      }
+    }
+
+    function startLockoutCountdown() {
+      const btn = document.getElementById('btn-login-submit');
+      const errBox = document.getElementById('login-error-box');
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+      clearInterval(lockInterval);
+      lockInterval = setInterval(() => {
+        const left = Math.ceil((lockUntil - Date.now()) / 1000);
+        if (left <= 0) {
+          clearInterval(lockInterval);
+          failedAttempts = 0;
+          btn.disabled = false;
+          btn.classList.remove('opacity-50', 'cursor-not-allowed');
+          errBox.classList.add('hidden');
+        } else {
+          errBox.textContent = `Terlalu banyak percobaan. Silakan tunggu ${left} detik.`;
+          errBox.classList.remove('hidden');
+        }
+      }, 500);
+    }
+
+    /* ---------- ACCESSIBILITY ---------- */
+    function loadA11y() {
+      try {
+        const a = JSON.parse(localStorage.getItem(A11Y_KEY) || '{}');
+        setFontScale(a.scale || 100, false);
+        if (a.hc) document.body.classList.add('high-contrast');
+        if (a.rm) document.body.classList.add('reduce-motion');
+        if (a.sm) document.body.classList.add('simple-mode');
+        syncA11yBtns();
+      } catch (e) {}
+    }
+
+    function saveA11y() {
+      try {
+        localStorage.setItem(A11Y_KEY, JSON.stringify({
+          scale: Number(document.documentElement.dataset.fscale || 100),
+          hc: document.body.classList.contains('high-contrast'),
+          rm: document.body.classList.contains('reduce-motion'),
+          sm: document.body.classList.contains('simple-mode')
+        }));
+      } catch (e) {}
+    }
+
+    function setFontScale(pct, save = true) {
+      document.documentElement.style.fontSize = pct + '%';
+      document.documentElement.dataset.fscale = pct;
+      document.querySelectorAll('.fscale-btn').forEach(b => {
+        b.classList.toggle('bg-gold', Number(b.dataset.fscale) === pct);
+      });
+      if (save) saveA11y();
+    }
+
+    function toggleA11y(cls) {
+      document.body.classList.toggle(cls);
+      syncA11yBtns();
+      saveA11y();
+    }
+
+    function syncA11yBtns() {
+      document.getElementById('btn-contrast').classList.toggle('bg-gold', document.body.classList.contains('high-contrast'));
+      document.getElementById('btn-motion').classList.toggle('bg-gold', document.body.classList.contains('reduce-motion'));
+      document.getElementById('btn-simple').classList.toggle('bg-gold', document.body.classList.contains('simple-mode'));
+    }
+
+    /* ---------- WEB SPEECH TTS (id-ID) ---------- */
+    function speakID(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Peramban ini belum mendukung pembaca suara.', true);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'id-ID';
+      u.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const idV = voices.find(v => v.lang.toLowerCase().includes('id'));
+      if (idV) u.voice = idV;
+      u.onstart = () => { document.getElementById('lbl-tts-global').textContent = 'Hentikan'; };
+      u.onend = () => { document.getElementById('lbl-tts-global').textContent = 'Dengarkan'; };
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleGlobalTTS() {
+      if (!('speechSynthesis' in window)) return showToast('Fitur suara belum didukung.', true);
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        document.getElementById('lbl-tts-global').textContent = 'Dengarkan';
+      } else {
+        speakID('Sampurasun! Selamat datang di Portal Resmi Desa Sindangsari, Kecamatan Cikaum, Kabupaten Subang. Silakan pilih berita terbaru, susunan pengurus desa, syarat layanan surat, agenda, atau pojok sepuh.');
+      }
+    }
+
+    /* ---------- LIVE WIB CLOCK & DAY/NIGHT HERO ---------- */
+    function tickClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const timeStr = now.toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const clockText = `${dateStr} • ${timeStr} WIB`;
+
+      const pubClock = document.getElementById('pub-live-clock');
+      const opClock = document.getElementById('op-live-clock');
+      if (pubClock) pubClock.textContent = clockText;
+      if (opClock) opClock.textContent = clockText;
+
+      const hr = Number(now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false }));
+      const dayShort = now.toLocaleDateString('en-US', { timeZone: 'Asia/Jakarta', weekday: 'short' });
+      const isOpen = !['Sat', 'Sun'].includes(dayShort) && hr >= Number(db.settings.openHour) && hr < Number(db.settings.closeHour);
+      const badge = document.getElementById('pub-office-badge');
+      if (badge) {
+        badge.className = isOpen
+          ? 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-forest'
+          : 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-goldSoft text-terra';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full ${isOpen ? 'bg-bamboo' : 'bg-gold'}"></span> ${isOpen ? `Kantor Buka (${db.settings.openHour}.00–${db.settings.closeHour}.00)` : 'Kantor Desa Tutup'}`;
+      }
+
+      // Dynamic Sky
+      const hero = document.getElementById('beranda');
+      if (hero) {
+        let mood = 'malam', greet = 'Sampurasun! Wilujeng Wengi';
+        if (hr >= 5 && hr < 10) { mood = 'pagi'; greet = 'Sampurasun! Wilujeng Enjing'; }
+        else if (hr >= 10 && hr < 15) { mood = 'siang'; greet = 'Sampurasun! Wilujeng Siang'; }
+        else if (hr >= 15 && hr < 18) { mood = 'sore'; greet = 'Sampurasun! Wilujeng Sonten'; }
+
+        if (heroMoodOverride !== 'auto') {
+          mood = heroMoodOverride;
+          const greetMap = {
+            pagi: 'Sampurasun! Wilujeng Enjing',
+            siang: 'Sampurasun! Wilujeng Siang',
+            sore: 'Sampurasun! Wilujeng Sonten',
+            malam: 'Sampurasun! Wilujeng Wengi'
+          };
+          greet = greetMap[mood] || greet;
+        }
+        hero.className = hero.className.replace(/hero-(pagi|siang|sore|malam)/g, '').trim() + ` hero-${mood}`;
+        const greetEl = document.getElementById('hero-greeting');
+        const starsEl = document.getElementById('hero-stars');
+        const celestialEl = document.getElementById('hero-celestial');
+        if (greetEl) greetEl.textContent = greet;
+        if (starsEl) starsEl.classList.toggle('hidden', mood !== 'malam');
+        if (celestialEl) celestialEl.style.backgroundColor = mood === 'malam' ? '#F8FAFC' : (mood === 'sore' ? '#FB923C' : '#FDF4E3');
+      }
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('pub-mobile-nav').classList.toggle('hidden');
+    }
+
+    /* ---------- PUBLIC RENDERERS ---------- */
+    function renderAllPublic() {
+      // Banner
+      const bEl = document.getElementById('pub-top-banner');
+      if (db.banner && db.banner.active) {
+        const toneCls = db.banner.tone === 'merah' ? 'bg-rose-700 text-white' : (db.banner.tone === 'emas' ? 'bg-gold text-white' : 'bg-forest text-white');
+        bEl.className = `${toneCls} py-2.5 px-4 text-center text-sm font-semibold no-print`;
+        bEl.innerHTML = `<strong>${escapeHTML(db.banner.text)}</strong>${db.banner.detail ? ` — ${escapeHTML(db.banner.detail)}` : ''}`;
+      } else {
+        bEl.className = 'hidden';
+      }
+
+      // Ticker
+      const tItems = (db.ticker && db.ticker.length) ? db.ticker : [{ text: 'Selamat datang di Portal Resmi Desa Sindangsari.' }];
+      const repeated = [...tItems, ...tItems];
+      document.getElementById('pub-ticker-track').innerHTML = repeated.map(i => `<span>• ${escapeHTML(i.text)}</span>`).join('');
+      // Compact Backdrop & Site Logo
+      applySiteLogo();
+      applyCompactBackdrop();
+
+      // News
+      renderPublicNews();
+
+      // SOTK (Read-only)
+      renderPublicSOTK();
+
+      // Services
+      document.getElementById('pub-services-grid').innerHTML = SERVICES_STATIC.map(s => `
+        <div class="bg-white hc-card rounded-3xl p-6 border border-emerald-900/10 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-xl font-bold text-emeraldDeep mb-3">${escapeHTML(s.title)}</h3>
+            <ul class="space-y-2 mb-5 text-sm">
+              ${s.reqs.map(r => `
+                <li class="flex items-start gap-2.5">
+                  <input type="checkbox" class="mt-1 w-4 h-4 accent-forest rounded shrink-0" />
+                  <span>${escapeHTML(r)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <button type="button" onclick="openServiceWA('${escapeHTML(s.title)}')" class="w-full py-2.5 rounded-xl bg-sageSoft hover:bg-forest hover:text-white text-emeraldDeep font-bold text-sm transition no-print">
+            Tanya via WhatsApp
+          </button>
+        </div>
+      `).join('');
+
+      // Agendas
+      document.getElementById('pub-agenda-grid').innerHTML = db.agendas.map(a => `
+        <div class="bg-cream hc-card rounded-3xl p-5 border border-emerald-900/15 flex gap-4 items-start">
+          <div class="shrink-0 w-24 rounded-2xl bg-forest text-white text-center p-2.5">
+            <div class="text-xs font-bold leading-tight">${escapeHTML(a.date)}</div>
+            <div class="text-[11px] text-goldSoft mt-1">${escapeHTML(a.time)}</div>
+          </div>
+          <div>
+            <h3 class="font-display text-lg font-bold text-emeraldDeep">${escapeHTML(a.title)}</h3>
+            <p class="text-sm text-terra font-semibold">${escapeHTML(a.location)} • PJ: ${escapeHTML(a.pj)}</p>
+            <p class="text-sm text-slate-700 mt-1 hc-muted">${escapeHTML(a.desc)}</p>
+          </div>
+        </div>
+      `).join('') || `<p class="text-slate-500">Belum ada agenda terjadwal.</p>`;
+
+      // Sepuh defaults
+      renderPapatah();
+      document.getElementById('stab-pasar').innerHTML = PASAR_WARGA.map(p => `
+        <div class="bg-white hc-card rounded-2xl p-5 border border-emerald-900/10 shadow-sm flex flex-col justify-between">
+          <div>
+            <h4 class="font-display font-bold text-lg text-emeraldDeep">${escapeHTML(p.name)}</h4>
+            <p class="text-sm font-bold text-forest mt-1">${escapeHTML(p.price)}</p>
+            <p class="text-xs text-slate-600 mt-1">${escapeHTML(p.seller)}</p>
+          </div>
+          <button type="button" onclick="openServiceWA('Tanya produk: ${escapeHTML(p.name)}')" class="mt-4 w-full py-2 rounded-xl bg-sageSoft text-emeraldDeep font-bold text-xs hover:bg-forest hover:text-white transition">Hubungi Desa</button>
+        </div>
+      `).join('');
+
+      document.getElementById('stab-galeri').innerHTML = GALERI_KENANGAN.map(g => `
+        <button type="button" onclick="openGalleryLightbox('${escapeHTML(g.title)}','${g.bg}','${g.accent}')" class="bg-white hc-card rounded-2xl overflow-hidden border border-emerald-900/10 shadow-sm text-left hover:shadow-md transition">
+          <div class="h-36 flex items-center justify-center" style="background:${g.bg}">
+            <svg viewBox="0 0 120 80" class="w-24 h-16" fill="none"><path d="M10 65L42 22l22 30 14-18 32 31H10z" fill="${g.accent}" opacity="0.75"/><circle cx="92" cy="22" r="10" fill="#C88A2E"/></svg>
+          </div>
+          <div class="p-3 font-bold text-sm text-emeraldDeep">${escapeHTML(g.title)}</div>
+        </button>
+      `).join('');
+
+      // Local contacts
+      const locals = [
+        { l: 'Layanan WA Desa', v: db.settings.waNumber },
+        { l: 'Puskesmas / Bidan', v: db.settings.contactPuskesmas },
+        { l: 'Bhabinkamtibmas', v: db.settings.contactBhabin },
+        { l: 'Babinsa', v: db.settings.contactBabinsa }
+      ];
+      document.getElementById('pub-local-contacts').innerHTML = locals.map(c => `
+        <div class="bg-white hc-card rounded-2xl p-4 border border-emerald-900/10">
+          <div class="text-xs font-bold text-bamboo">${escapeHTML(c.l)}</div>
+          <div class="font-bold text-sm mt-1 ${c.v ? 'text-emeraldDeep' : 'text-slate-500 italic'}">${c.v ? escapeHTML(c.v) : 'Diatur oleh Kantor Desa'}</div>
+          ${c.v ? `<a href="tel:${escapeHTML(c.v)}" class="inline-block mt-2 px-3 py-1 rounded-lg bg-forest text-white text-xs font-bold">Panggil</a>` : ''}
+        </div>
+      `).join('');
+
+      document.getElementById('pub-footer-address').textContent = db.settings.address;
+    }
+
+    function renderPublicNews() {
+      const published = db.news.filter(n => n.status === 'Tayang');
+      const cats = ['Semua', 'Pengumuman', 'Pembangunan', 'Kesehatan', 'Pertanian', 'Budaya', 'Bansos'];
+      document.getElementById('pub-news-filters').innerHTML = cats.map(c => `
+        <button type="button" onclick="newsFilter='${c}'; renderPublicNews();" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition ${newsFilter === c ? 'bg-forest text-white' : 'bg-white border border-emerald-900/15 text-emeraldDeep hover:bg-sageSoft'}">${c}</button>
+      `).join('');
+
+      const list = newsFilter === 'Semua' ? published : published.filter(n => n.category === newsFilter);
+      const pinned = list.find(n => n.pinned);
+      const others = list.filter(n => !pinned || n.id !== pinned.id);
+
+      const featEl = document.getElementById('pub-news-featured');
+      if (pinned) {
+        featEl.innerHTML = `
+          <div onclick="openArticleModal('${pinned.id}')" class="cursor-pointer bg-white hc-card rounded-3xl overflow-hidden shadow-md border border-emerald-900/10 grid lg:grid-cols-12 hover:shadow-lg transition">
+            <div class="lg:col-span-5 bg-sageSoft min-h-[220px] flex items-center justify-center">
+              ${pinned.photo
+                ? `<img src="${pinned.photo}" alt="${escapeHTML(pinned.title)}" class="w-full h-full object-cover max-h-80" />`
+                : `<svg viewBox="0 0 200 130" class="w-40 h-28" fill="none"><path d="M15 105L65 35l35 45 25-30 60 55H15z" fill="#1B4D3E" opacity="0.65"/><circle cx="152" cy="34" r="16" fill="#C88A2E"/></svg>`}
+            </div>
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-gold text-white text-xs font-bold">Berita Utama</span>
+                <span class="px-3 py-1 rounded-full bg-sageSoft text-forest text-xs font-bold">${escapeHTML(pinned.category)}</span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-emeraldDeep mb-3 leading-snug">${escapeHTML(pinned.title)}</h3>
+              <p class="text-slate-700 mb-4 hc-muted">${escapeHTML(pinned.summary)}</p>
+              <div class="text-xs font-semibold text-slate-500">${escapeHTML(pinned.date)} • ${escapeHTML(pinned.author)}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        featEl.innerHTML = '';
+      }
+
+      document.getElementById('pub-news-grid').innerHTML = others.map(n => `
+        <article onclick="openArticleModal('${n.id}')" class="cursor-pointer bg-white hc-card rounded-3xl overflow-hidden shadow-sm border border-emerald-900/10 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-sageSoft flex items-center justify-center overflow-hidden">
+              ${n.photo
+                ? `<img src="${n.photo}" alt="${escapeHTML(n.title)}" class="w-full h-full object-cover" />`
+                : `<svg viewBox="0 0 180 100" class="w-32 h-20" fill="none"><path d="M10 85L55 28l30 38 22-26 60 45H10z" fill="#2D6A4F" opacity="0.6"/><circle cx="138" cy="28" r="12" fill="#C88A2E"/></svg>`}
+            </div>
+            <div class="p-5">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-sageSoft text-forest text-xs font-bold mb-2">${escapeHTML(n.category)}</span>
+              <h3 class="font-display text-xl font-bold text-emeraldDeep leading-snug mb-2">${escapeHTML(n.title)}</h3>
+              <p class="text-sm text-slate-700 hc-muted line-clamp-3">${escapeHTML(n.summary)}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-4 text-xs font-semibold text-slate-500">${escapeHTML(n.date)} • ${escapeHTML(n.author)}</div>
+        </article>
+      `).join('') || (!pinned ? `<p class="text-slate-600 col-span-full">Belum ada berita pada kategori ini.</p>` : '');
+    }
+
+    function openArticleModal(id) {
+      const n = db.news.find(x => x.id === id);
+      if (!n) return;
+      renderArticleReader(n);
+    }
+
+    function renderArticleReader(n) {
+      activeArticleText = `${n.title}. ${n.summary}. ${(n.content || '').replace(/<[^>]+>/g, ' ')}`;
+      document.getElementById('modal-article-body').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full bg-sageSoft text-forest text-xs font-bold">${escapeHTML(n.category)}</span>
+          <span class="text-xs font-semibold text-slate-500">${escapeHTML(n.date)} • ${escapeHTML(n.author)}</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-emeraldDeep leading-snug mb-4">${escapeHTML(n.title)}</h2>
+        ${n.photo ? `<img src="${n.photo}" alt="${escapeHTML(n.title)}" class="w-full max-h-80 object-cover rounded-2xl mb-5" />` : ''}
+        <div class="article-prose text-base text-ink leading-relaxed">${n.content}</div>
+        <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap gap-2">
+          <button type="button" onclick="speakID(activeArticleText)" class="px-5 py-2.5 rounded-xl bg-forest text-white font-bold text-sm hover:bg-bamboo">
+            Dengarkan Berita
+          </button>
+          <button type="button" onclick="closeModal('modal-article')" class="px-5 py-2.5 rounded-xl bg-slate-100 text-ink font-bold text-sm">
+            Tutup
+          </button>
+        </div>
+      `;
+      openModal('modal-article');
+    }
+
+    function renderPublicSOTKCard(m) {
+      const avatar = m.photo
+        ? `<img src="${m.photo}" alt="${escapeHTML(m.name)}" class="w-24 h-24 rounded-full object-cover border-4 border-goldSoft shadow-md mx-auto" />`
+        : `<div class="w-24 h-24 rounded-full bg-gradient-to-br from-forest to-gold text-white font-display font-bold text-2xl flex items-center justify-center border-4 border-white shadow-md mx-auto">${getInitials(m.name)}</div>`;
+      return `
+        <button type="button" onclick="openSOTKReadModal('${m.id}')" class="print-card w-full bg-white hc-card rounded-3xl p-5 shadow-sm border border-emerald-900/10 text-center hover:shadow-md transition">
+          ${avatar}
+          <h4 class="font-display font-bold text-lg text-emeraldDeep mt-3 leading-snug">${escapeHTML(m.name)}</h4>
+          <p class="text-sm font-bold text-terra mt-0.5">${escapeHTML(m.role)}</p>
+        </button>
+      `;
+    }
+
+    function renderPublicSOTK() {
+      const byUnit = u => db.sotk.filter(m => m.unit === u);
+      const wrap = document.getElementById('pub-sotk-container');
+      wrap.innerHTML = `
+        <div class="max-w-xs mx-auto">${byUnit('Pimpinan').map(renderPublicSOTKCard).join('')}</div>
+        <div class="sotk-line-v"></div>
+        <div class="max-w-xs mx-auto">${byUnit('Sekretariat').map(renderPublicSOTKCard).join('')}</div>
+        <div class="sotk-line-v"></div>
+        <div>
+          <div class="text-center text-xs font-extrabold uppercase tracking-wider text-forest mb-3">Kepala Urusan (Kaur)</div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">${byUnit('Kaur').map(renderPublicSOTKCard).join('')}</div>
+        </div>
+        <div class="sotk-line-v"></div>
+        <div>
+          <div class="text-center text-xs font-extrabold uppercase tracking-wider text-forest mb-3">Kepala Seksi (Kasi)</div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">${byUnit('Kasi').map(renderPublicSOTKCard).join('')}</div>
+        </div>
+        <div class="sotk-line-v"></div>
+        <div>
+          <div class="text-center text-xs font-extrabold uppercase tracking-wider text-forest mb-3">Pelaksana Kewilayahan (Kepala Dusun)</div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">${byUnit('Kadus').map(renderPublicSOTKCard).join('')}</div>
+        </div>
+      `;
+    }
+
+    function openSOTKReadModal(id) {
+      const m = db.sotk.find(x => x.id === id);
+      if (!m) return;
+      const avatar = m.photo
+        ? `<img src="${m.photo}" alt="${escapeHTML(m.name)}" class="w-32 h-32 rounded-full object-cover border-4 border-goldSoft shadow-lg mx-auto" />`
+        : `<div class="w-32 h-32 rounded-full bg-gradient-to-br from-forest to-gold text-white font-display font-bold text-3xl flex items-center justify-center border-4 border-white shadow-lg mx-auto">${getInitials(m.name)}</div>`;
+      document.getElementById('modal-sotk-read-body').innerHTML = `
+        ${avatar}
+        <h3 class="font-display text-2xl font-bold text-emeraldDeep mt-4">${escapeHTML(m.name)}</h3>
+        <p class="text-terra font-bold">${escapeHTML(m.role)}</p>
+        <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-sageSoft text-forest text-xs font-bold">${escapeHTML(m.unit)}</span>
+        <p class="text-sm text-slate-700 mt-4 p-4 rounded-2xl bg-cream border border-emerald-900/10 text-left">${escapeHTML(m.tupoksi || 'Belum ada uraian tugas.')}</p>
+        ${m.phone ? `<p class="text-sm font-bold text-emeraldDeep mt-3">Kontak: ${escapeHTML(m.phone)}</p>` : ''}
+        <button type="button" onclick="speakID('${escapeHTML(m.name)}, menjabat sebagai ${escapeHTML(m.role)}. ${escapeHTML(m.tupoksi)}')" class="mt-5 px-5 py-2.5 rounded-xl bg-forest text-white font-bold text-sm">Dengarkan</button>
+      `;
+      openModal('modal-sotk-read');
+    }
+
+    function openServiceWA(subject) {
+      if (!db.settings.waNumber) {
+        showToast('Nomor WhatsApp Kantor Desa belum diatur.', true);
+        return;
+      }
+      const clean = db.settings.waNumber.replace(/\D/g, '');
+      const txt = encodeURIComponent(`Sampurasun, saya warga Desa Sindangsari ingin menanyakan: ${subject}`);
+      window.open(`https://wa.me/${clean}?text=${txt}`, '_blank');
+    }
+
+    /* ---------- POJOK SEPUH ---------- */
+    function switchSepuhTab(tab) {
+      ['papatah', 'napas', 'pasar', 'galeri'].forEach(t => {
+        document.getElementById(`stab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.stab-btn').forEach(b => {
+        b.className = b.dataset.stab === tab
+          ? 'stab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-forest text-white'
+          : 'stab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white border border-emerald-900/15 text-emeraldDeep';
+      });
+    }
+    function renderPapatah() {
+      const p = PAPATAH_LIST[papatahIdx];
+      document.getElementById('sepuh-quote').textContent = `"${p.q}"`;
+      document.getElementById('sepuh-meaning').textContent = p.m;
+    }
+    function nextPapatah() { papatahIdx = (papatahIdx + 1) % PAPATAH_LIST.length; renderPapatah(); }
+    function speakCurrentPapatah() {
+      const p = PAPATAH_LIST[papatahIdx];
+      speakID(`${p.q}. Artinya: ${p.m}`);
+    }
+
+    function toggleBreathing() {
+      const orb = document.getElementById('breath-orb');
+      const ph = document.getElementById('breath-phase');
+      const cnt = document.getElementById('breath-count');
+      const btn = document.getElementById('btn-breath');
+      if (breathTimer) {
+        clearInterval(breathTimer);
+        breathTimer = null;
+        orb.className = 'breath-orb w-28 h-28 rounded-full bg-forest text-white flex flex-col items-center justify-center font-bold shadow-lg';
+        ph.textContent = 'Siap'; cnt.textContent = '—'; btn.textContent = 'Mulai Latihan';
+        return;
+      }
+      btn.textContent = 'Berhenti';
+      const phases = [
+        { name: 'Tarik Napas', sec: 4, cls: 'breath-inhale' },
+        { name: 'Tahan', sec: 4, cls: 'breath-hold' },
+        { name: 'Hembuskan', sec: 6, cls: 'breath-exhale' }
+      ];
+      let pi = 0, secLeft = phases[0].sec;
+      const update = () => {
+        const cur = phases[pi];
+        orb.className = `breath-orb ${cur.cls} w-28 h-28 rounded-full text-white flex flex-col items-center justify-center font-bold shadow-lg`;
+        ph.textContent = cur.name;
+        cnt.textContent = secLeft;
+        secLeft--;
+        if (secLeft < 1) { pi = (pi + 1) % phases.length; secLeft = phases[pi].sec; }
+      };
+      update();
+      breathTimer = setInterval(update, 1000);
+    }
+
+    function openGalleryLightbox(title, bg, accent) {
+      document.getElementById('lightbox-content').innerHTML = `
+        <div class="w-full max-w-xl mx-auto h-72 rounded-3xl flex items-center justify-center" style="background:${bg}">
+          <svg viewBox="0 0 240 160" class="w-64 h-44" fill="none"><path d="M20 130L84 44l44 60 28-36 64 62H20z" fill="${accent}" opacity="0.8"/><circle cx="184" cy="44" r="20" fill="#C88A2E"/></svg>
+        </div>`;
+      document.getElementById('lightbox-caption').textContent = title;
+      openModal('modal-lightbox');
+    }
+
+    /* ---------- CITIZEN ASPIRATIONS (VOICE TO TEXT) ---------- */
+    function startCitizenVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('Peramban Anda belum mendukung rekam suara ke teks. Silakan ketik langsung.', true);
+        return;
+      }
+      const btn = document.getElementById('btn-voice-rec');
+      const lbl = document.getElementById('lbl-voice-rec');
+      const rec = new SR();
+      rec.lang = 'id-ID';
+      rec.onstart = () => { btn.classList.add('mic-active'); lbl.textContent = 'Mendengarkan...'; };
+      rec.onresult = e => {
+        const txt = e.results[0][0].transcript;
+        const ta = document.getElementById('asp-message');
+        ta.value = (ta.value ? ta.value + ' ' : '') + txt;
+        showToast('Suara berhasil diubah menjadi teks!');
+      };
+      rec.onerror = () => showToast('Suara tidak terdengar jelas, silakan coba lagi.', true);
+      rec.onend = () => { btn.classList.remove('mic-active'); lbl.textContent = 'Rekam Suara → Teks'; };
+      rec.start();
+    }
+
+    function submitCitizenAspiration(e) {
+      e.preventDefault();
+      db.aspirations.unshift({
+        id: 'asp-' + Date.now(),
+        name: document.getElementById('asp-name').value.trim(),
+        topic: document.getElementById('asp-topic').value,
+        message: document.getElementById('asp-message').value.trim(),
+        date: new Date().toLocaleDateString('id-ID'),
+        status: 'Baru',
+        note: ''
+      });
+      saveDB();
+      e.target.reset();
+      showToast('Hatur nuhun! Aspirasi Anda telah diterima oleh Kantor Desa.');
+    }
+
+    /* ---------- OPERATOR CMS WORKSPACE ---------- */
+    function toggleOpSidebar() {
+      document.getElementById('op-sidebar').classList.toggle('hidden');
+    }
+
+    function switchOpTab(tab) {
+      activeOpTab = tab;
+      document.querySelectorAll('.op-nav-btn').forEach(b => {
+        b.className = b.dataset.optab === tab
+          ? 'op-nav-btn w-full text-left px-4 py-2.5 rounded-xl transition bg-white/15 text-goldSoft'
+          : 'op-nav-btn w-full text-left px-4 py-2.5 rounded-xl transition hover:bg-white/10';
+      });
+      renderOperatorTab();
+    }
+
+    function renderOperatorTab() {
+      const box = document.getElementById('op-content-area');
+      if (activeOpTab === 'ringkasan') return renderOpRingkasan(box);
+      if (activeOpTab === 'berita') return renderOpBerita(box);
+      if (activeOpTab === 'latar') return renderOpLatar(box);
+      if (activeOpTab === 'kilat') return renderOpKilat(box);
+      if (activeOpTab === 'agenda') return renderOpAgenda(box);
+      if (activeOpTab === 'sotk') return renderOpSOTK(box);
+      if (activeOpTab === 'aspirasi') return renderOpAspirasi(box);
+      if (activeOpTab === 'pengaturan') return renderOpPengaturan(box);
+    }
+
+    function renderOpRingkasan(box) {
+      const pubCount = db.news.filter(n => n.status === 'Tayang').length;
+      const draftCount = db.news.filter(n => n.status === 'Draf').length;
+      const photoCount = db.sotk.filter(s => !!s.photo).length;
+      const newAsp = db.aspirations.filter(a => a.status === 'Baru').length;
+      const lsBytes = (JSON.stringify(localStorage.getItem(LS_KEY) || '').length);
+      const lsKB = (lsBytes / 1024).toFixed(1);
+      const lsPct = Math.min(100, Math.round((lsBytes / (5 * 1024 * 1024)) * 100));
+      const bd = Object.assign(getDefaultBackdrop(), db.backdrop || {});
+      const bdLabel = bd.customPhoto ? 'Foto Kustom' : (BACKDROP_PRESETS[bd.preset]?.label || 'Hamparan Sawah Priangan');
+      const lg = Object.assign(getDefaultLogo(), db.logo || {});
+      const lgLabel = lg.customImage ? 'Logo Kustom' : (LOGO_PRESETS[lg.preset]?.label || 'Gedung Kantor Desa');
+      box.innerHTML = `
+        <h2 class="font-display text-2xl font-bold text-emeraldDeep mb-5">Ringkasan Portal</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-500">Berita Tayang</div><div class="text-3xl font-display font-bold text-forest mt-1">${pubCount}</div></div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-500">Draf Berita</div><div class="text-3xl font-display font-bold text-terra mt-1">${draftCount}</div></div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-500">Agenda Desa</div><div class="text-3xl font-display font-bold text-emeraldDeep mt-1">${db.agendas.length}</div></div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-500">Perangkat SOTK Berfoto</div><div class="text-3xl font-display font-bold text-forest mt-1">${photoCount} / ${db.sotk.length}</div></div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-500">Aspirasi Baru</div><div class="text-3xl font-display font-bold text-rose-700 mt-1">${newAsp}</div></div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-500">Latar & Logo Aktif</div><div class="text-sm font-bold text-emeraldDeep mt-1.5">${escapeHTML(bdLabel)}</div><div class="text-xs text-slate-500">${bd.height}px (${bd.stability === 'fixed' ? 'Tetap' : 'Statis'}) • Logo: ${escapeHTML(lgLabel)}</div></div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm mb-6">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5"><span>Kapasitas Penyimpanan Browser (localStorage)</span><span>${lsKB} KB / ±5120 KB (${lsPct}%)</span></div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-forest rounded-full" style="width:${lsPct}%"></div></div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="editingNewsId=null; switchOpTab('berita');" class="px-5 py-2.5 rounded-xl bg-forest text-white font-bold text-sm">+ Tulis Berita Baru</button>
+          <button type="button" onclick="switchOpTab('latar')" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white font-bold text-sm">Atur Latar & Tampilan</button>
+          <button type="button" onclick="switchOpTab('sotk')" class="px-5 py-2.5 rounded-xl bg-gold text-white font-bold text-sm">Kelola SOTK & Foto</button>
+        </div>
+      `;
+    }
+
+    function renderOpLatar(box) {
+      if (!db.backdrop) db.backdrop = getDefaultBackdrop();
+      if (!db.logo) db.logo = getDefaultLogo();
+      const bd = Object.assign(getDefaultBackdrop(), db.backdrop);
+      const lg = Object.assign(getDefaultLogo(), db.logo);
+      const preset = BACKDROP_PRESETS[bd.preset] || BACKDROP_PRESETS.sawah;
+      const pvBg = bd.customPhoto ? `url("${bd.customPhoto}")` : preset.bg;
+      const pvLight = bd.customPhoto ? true : preset.textLight;
+
+      box.innerHTML = `
+        <h2 class="font-display text-2xl font-bold text-emeraldDeep mb-4">Latar & Logo Web</h2>
+
+        <!-- SECTION A: LOGO WEB & IDENTITAS VISUAL -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 mb-6 text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-lg font-bold text-emeraldDeep">Logo Web & Ikon Browser (Favicon)</h3>
+              <p class="text-xs text-slate-500">Tampil di header web publik, halaman login operator, dan ikon tab browser.</p>
+            </div>
+            <div class="flex items-center gap-3 px-3.5 py-2 rounded-xl bg-sageSoft border border-emerald-900/10">
+              <div class="${lg.shape === 'circle' ? 'w-11 h-11 rounded-full bg-white border-2 border-gold' : (lg.shape === 'plain' ? 'w-12 h-11' : 'w-11 h-11 rounded-xl bg-white border border-gold/50')} flex items-center justify-center overflow-hidden shadow-sm">
+                ${renderLogoMarkup(lg)}
+              </div>
+              <div class="leading-tight">
+                <div class="font-display font-bold text-emeraldDeep text-sm">Desa Sindangsari</div>
+                <div class="text-[11px] text-bamboo font-semibold">Pratinjau Header</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-2.5">
+            ${Object.entries(LOGO_PRESETS).map(([k, v]) => `
+              <button type="button" onclick="selectLogoPreset('${k}')" class="p-3 rounded-xl border-2 flex items-center gap-3 text-left text-xs font-bold transition ${!lg.customImage && lg.preset === k ? 'border-forest bg-sageSoft text-emeraldDeep' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}">
+                <span class="w-10 h-10 rounded-lg bg-white border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">${v.svg.replace('<svg ', '<svg class="w-full h-full" ')}</span>
+                <span>${escapeHTML(v.label)}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-slate-100">
+            <label class="px-4 py-2 rounded-xl bg-forest hover:bg-bamboo text-white font-bold cursor-pointer">
+              Unggah Logo Sendiri (PNG/JPG/WebP/SVG)
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="uploadSiteLogo(event)" class="hidden" />
+            </label>
+            ${lg.customImage ? `<button type="button" onclick="resetSiteLogo()" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs">Hapus Logo Kustom</button>` : ''}
+            <span class="text-xs text-slate-500">${escapeHTML(lg.customMeta || 'Menggunakan logo vektor bawaan.')}</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100 items-center">
+            <div>
+              <label for="lg-shape" class="block font-bold mb-1">Bentuk Bingkai Logo</label>
+              <select id="lg-shape" onchange="updateLogoShape(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                <option value="rounded" ${lg.shape === 'rounded' ? 'selected' : ''}>Kotak Membulat</option>
+                <option value="circle" ${lg.shape === 'circle' ? 'selected' : ''}>Lingkaran</option>
+                <option value="plain" ${lg.shape === 'plain' ? 'selected' : ''}>Polos Tanpa Bingkai (cocok untuk PNG transparan)</option>
+              </select>
+            </div>
+            <label class="inline-flex items-center gap-2 font-bold sm:pt-5">
+              <input id="lg-favicon" type="checkbox" ${lg.useAsFavicon !== false ? 'checked' : ''} onchange="toggleLogoFavicon(this.checked)" class="w-4 h-4 accent-forest" />
+              Jadikan ikon tab browser (Favicon)
+            </label>
+          </div>
+        </div>
+
+        <!-- SECTION B: BACKGROUND COMPACT & STABIL DI BAWAH ANIMASI SIANG-MALAM -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-slate-500 uppercase">Pratinjau Langsung (Animasi Hero + Latar Compact)</span>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-slate-300">
+            <div class="h-12 hero-pagi flex items-center justify-center text-white text-xs font-bold">Animasi Langit Siang-Malam Hero</div>
+            <div id="pv-compact-box" class="relative flex items-center justify-center overflow-hidden" style="min-height:${Math.min(200, Math.round(bd.height * 0.72))}px">
+              <div id="pv-compact-bg" class="absolute inset-0 bg-cover bg-no-repeat" style="background-image:${escapeHTML(pvBg)}; background-position:${bd.position}; filter:${bd.blur ? `blur(${bd.blur}px)` : 'none'}"></div>
+              <div id="pv-compact-scrim" class="absolute inset-0" style="background:${pvLight ? `linear-gradient(180deg, rgba(9,27,21,${(bd.scrim*0.65/100).toFixed(2)}), rgba(9,27,21,${Math.min(0.92, bd.scrim*1.1/100).toFixed(2)}))` : `rgba(255,255,255,${Math.min(0.45, bd.scrim/200).toFixed(2)})`}"></div>
+              <div class="relative z-10 px-4 py-3 text-center ${pvLight ? 'text-white' : 'text-emeraldDeep'}">
+                <div id="pv-compact-title" class="font-display font-bold text-sm sm:text-base">${escapeHTML(bd.title)}</div>
+                <div id="pv-compact-sub" class="text-[11px] opacity-95">${escapeHTML(bd.subtitle)}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form onsubmit="saveOpLatar(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-5 text-sm">
+          <div>
+            <div class="font-bold text-emeraldDeep mb-2">1. Pilih Preset Background Compact</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              ${Object.entries(BACKDROP_PRESETS).map(([k, v]) => `
+                <button type="button" onclick="db.backdrop.preset='${k}'; db.backdrop.customPhoto=''; db.backdrop.customMeta=''; renderOpLatar(document.getElementById('op-content-area'));" class="p-2.5 rounded-xl border-2 text-left text-xs font-bold transition ${!bd.customPhoto && bd.preset === k ? 'border-forest bg-sageSoft text-emeraldDeep' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}">
+                  <div class="h-12 rounded-lg mb-1.5" style="background-image:${escapeHTML(v.bg)}; background-size:cover; background-position:center;"></div>
+                  ${escapeHTML(v.label)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100">
+            <div class="font-bold text-emeraldDeep mb-2">2. Atau Unggah Foto Latar Sendiri (Kompres Otomatis)</div>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="px-4 py-2 rounded-xl bg-gold hover:bg-terra text-white font-bold cursor-pointer">
+                Unggah Foto (JPG/PNG/WebP)
+                <input type="file" accept="image/*" onchange="uploadCompactBackdropPhoto(event)" class="hidden" />
+              </label>
+              ${bd.customPhoto ? `<button type="button" onclick="db.backdrop.customPhoto=''; db.backdrop.customMeta=''; renderOpLatar(document.getElementById('op-content-area'));" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs">Hapus Foto Kustom</button>` : ''}
+              <span class="text-xs text-slate-500">${escapeHTML(bd.customMeta || 'Belum menggunakan foto unggahan kustom.')}</span>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
+            <div>
+              <label class="block font-bold mb-1">Penempatan Latar</label>
+              <select id="bd-placement" onchange="refreshBackdropPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                <option value="below" ${bd.placement === 'below' ? 'selected' : ''}>Di Bawah Animasi (Pita Compact)</option>
+                <option value="underlay" ${bd.placement === 'underlay' ? 'selected' : ''}>Lapisan Dasar Animasi Hero</option>
+                <option value="both" ${bd.placement === 'both' ? 'selected' : ''}>Keduanya (Serasi)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Tinggi Pita Background</label>
+              <select id="bd-height" onchange="refreshBackdropPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                <option value="130" ${Number(bd.height) === 130 ? 'selected' : ''}>130px (Ringkas)</option>
+                <option value="180" ${Number(bd.height) === 180 ? 'selected' : ''}>180px (Standar — disarankan)</option>
+                <option value="240" ${Number(bd.height) === 240 ? 'selected' : ''}>240px (Lega)</option>
+                <option value="300" ${Number(bd.height) === 300 ? 'selected' : ''}>300px (Panorama)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Posisi Fokus Gambar</label>
+              <select id="bd-pos" onchange="refreshBackdropPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                <option value="top" ${bd.position === 'top' ? 'selected' : ''}>Atas (top)</option>
+                <option value="center" ${bd.position === 'center' ? 'selected' : ''}>Tengah (center)</option>
+                <option value="bottom" ${bd.position === 'bottom' ? 'selected' : ''}>Bawah (bottom)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Gelap Scrim Overlay: <span id="bd-scrim-val">${bd.scrim}%</span></label>
+              <input id="bd-scrim" type="range" min="0" max="85" value="${bd.scrim}" oninput="document.getElementById('bd-scrim-val').textContent=this.value+'%'; refreshBackdropPreview();" class="w-full accent-forest" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Blur Halus: <span id="bd-blur-val">${bd.blur}px</span></label>
+              <input id="bd-blur" type="range" min="0" max="8" value="${bd.blur}" oninput="document.getElementById('bd-blur-val').textContent=this.value+'px'; refreshBackdropPreview();" class="w-full accent-forest" />
+              <p class="text-[11px] text-slate-500 mt-0.5">Atur 0px untuk tampilan latar paling tajam.</p>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Stabilitas Latar</label>
+              <select id="bd-stab" onchange="refreshBackdropPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                <option value="static" ${bd.stability === 'static' ? 'selected' : ''}>Statis & Stabil (paling ringan & ramah lansia)</option>
+                <option value="fixed" ${bd.stability === 'fixed' ? 'selected' : ''}>Tetap di Layar (fixed, desktop)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 pt-4 border-t border-slate-100">
+            <input id="bd-title" oninput="refreshBackdropPreview()" value="${escapeHTML(bd.title)}" placeholder="Judul sapaan pita" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="bd-sub" oninput="refreshBackdropPreview()" value="${escapeHTML(bd.subtitle)}" placeholder="Subjudul wilayah" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <label class="inline-flex items-center gap-2 font-bold">
+              <input id="bd-badges" type="checkbox" ${bd.showBadges ? 'checked' : ''} class="w-4 h-4 accent-forest" />
+              Tampilkan lencana info ringkas
+            </label>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-forest text-white font-bold">Simpan & Terapkan Latar</button>
+            <button type="button" onclick="resetOpLatar()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-ink font-bold">Kembalikan ke Bawaan</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function refreshBackdropPreview() {
+      const box = document.getElementById('pv-compact-box');
+      const bg = document.getElementById('pv-compact-bg');
+      const scrim = document.getElementById('pv-compact-scrim');
+      if (!box || !bg || !scrim) return;
+      const h = Number(document.getElementById('bd-height')?.value) || 180;
+      const pos = document.getElementById('bd-pos')?.value || 'center';
+      const sc = Number(document.getElementById('bd-scrim')?.value) || 0;
+      const bl = Number(document.getElementById('bd-blur')?.value) || 0;
+      const bd = Object.assign(getDefaultBackdrop(), db.backdrop || {});
+      const preset = BACKDROP_PRESETS[bd.preset] || BACKDROP_PRESETS.sawah;
+      const pvLight = bd.customPhoto ? true : preset.textLight;
+
+      box.style.minHeight = `${Math.min(180, Math.round(h * 0.72))}px`;
+      bg.style.backgroundPosition = pos;
+      bg.style.filter = bl > 0 ? `blur(${bl}px)` : 'none';
+      scrim.style.background = pvLight
+        ? `rgba(18,53,42,${(sc / 100).toFixed(2)})`
+        : `rgba(255,255,255,${Math.min(0.45, sc / 200).toFixed(2)})`;
+      const t = document.getElementById('pv-compact-title');
+      const s = document.getElementById('pv-compact-sub');
+      if (t) t.textContent = document.getElementById('bd-title')?.value || '';
+      if (s) s.textContent = document.getElementById('bd-sub')?.value || '';
+    }
+
+    function selectLogoPreset(key) {
+      db.logo = Object.assign(getDefaultLogo(), db.logo || {}, {
+        preset: key,
+        customImage: '',
+        customMeta: ''
+      });
+      saveDB();
+      applySiteLogo();
+      renderOpLatar(document.getElementById('op-content-area'));
+      showToast('Logo web diperbarui.');
+    }
+
+    function updateLogoShape(shape) {
+      db.logo = Object.assign(getDefaultLogo(), db.logo || {}, { shape });
+      saveDB();
+      applySiteLogo();
+      renderOpLatar(document.getElementById('op-content-area'));
+    }
+
+    function toggleLogoFavicon(checked) {
+      db.logo = Object.assign(getDefaultLogo(), db.logo || {}, { useAsFavicon: checked });
+      saveDB();
+      applySiteLogo();
+      showToast(checked ? 'Favicon tab browser diaktifkan.' : 'Favicon tab browser dinonaktifkan.');
+    }
+
+    function uploadSiteLogo(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      if (file.type === 'image/svg+xml') {
+        const reader = new FileReader();
+        reader.onload = e => {
+          // Strip scripts and inline handlers from uploaded SVG for safety
+          const clean = String(e.target.result || '')
+            .replace(/<script[\s\S]*?<\/script>/gi, '')
+            .replace(/\son\w+="[^"]*"/gi, '')
+            .replace(/\son\w+='[^']*'/gi, '')
+            .replace(/javascript:/gi, '');
+          if (!clean.includes('<svg')) {
+            return showToast('File SVG tidak valid.', true);
+          }
+          db.logo = Object.assign(getDefaultLogo(), db.logo || {}, {
+            customImage: `data:image/svg+xml,${encodeURIComponent(clean)}`,
+            customMeta: `SVG kustom (${Math.round(file.size / 1024)} KB)`
+          });
+          if (saveDB()) {
+            applySiteLogo();
+            renderOpLatar(document.getElementById('op-content-area'));
+            showToast('Logo SVG berhasil dipasang!');
+          }
+        };
+        reader.readAsText(file);
+        ev.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 256;
+          const sc = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.width * sc));
+          c.height = Math.max(1, Math.round(img.height * sc));
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          const mime = (file.type === 'image/png' || file.type === 'image/webp') ? 'image/png' : 'image/jpeg';
+          const dataUrl = c.toDataURL(mime, 0.88);
+          const kb = Math.round((dataUrl.length * 0.75) / 1024);
+          db.logo = Object.assign(getDefaultLogo(), db.logo || {}, {
+            customImage: dataUrl,
+            customMeta: `${c.width}×${c.height}px • ±${kb} KB`
+          });
+          if (saveDB()) {
+            applySiteLogo();
+            renderOpLatar(document.getElementById('op-content-area'));
+            showToast('Logo web berhasil diganti & disimpan!');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      ev.target.value = '';
+    }
+
+    function resetSiteLogo() {
+      db.logo = getDefaultLogo();
+      saveDB();
+      applySiteLogo();
+      renderOpLatar(document.getElementById('op-content-area'));
+      showToast('Logo dikembalikan ke bawaan (Gedung Kantor Desa).');
+    }
+
+    function uploadCompactBackdropPhoto(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1280;
+          const sc = Math.min(1, maxW / img.width);
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * sc);
+          c.height = Math.round(img.height * sc);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          const dataUrl = c.toDataURL('image/jpeg', 0.78);
+          const kb = Math.round((dataUrl.length * 0.75) / 1024);
+          db.backdrop.customPhoto = dataUrl;
+          db.backdrop.customMeta = `${c.width}×${c.height}px • ±${kb} KB`;
+          renderOpLatar(document.getElementById('op-content-area'));
+          showToast('Foto latar berhasil dikompresi. Klik Simpan & Terapkan.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      ev.target.value = '';
+    }
+
+    function saveOpLatar(e) {
+      e.preventDefault();
+      db.backdrop = Object.assign(getDefaultBackdrop(), db.backdrop || {}, {
+        placement: document.getElementById('bd-placement').value,
+        height: Number(document.getElementById('bd-height').value) || 180,
+        position: document.getElementById('bd-pos').value,
+        scrim: Number(document.getElementById('bd-scrim').value) || 0,
+        blur: Number(document.getElementById('bd-blur').value) || 0,
+        stability: document.getElementById('bd-stab').value,
+        title: document.getElementById('bd-title').value.trim(),
+        subtitle: document.getElementById('bd-sub').value.trim(),
+        showBadges: document.getElementById('bd-badges').checked
+      });
+      if (saveDB()) {
+        applyCompactBackdrop();
+        renderOpLatar(document.getElementById('op-content-area'));
+        showToast('Pengaturan latar berhasil disimpan & diterapkan!');
+      }
+    }
+
+    function resetOpLatar() {
+      db.backdrop = getDefaultBackdrop();
+      saveDB();
+      applyCompactBackdrop();
+      renderOpLatar(document.getElementById('op-content-area'));
+      showToast('Latar dikembalikan ke Hamparan Sawah Priangan.');
+    }
+
+    function renderOpBerita(box) {
+      const edit = editingNewsId ? db.news.find(n => n.id === editingNewsId) : null;
+      if (edit && !editingNewsPhoto) editingNewsPhoto = edit.photo || '';
+      box.innerHTML = `
+        <h2 class="font-display text-2xl font-bold text-emeraldDeep mb-4">Berita & Update Desa</h2>
+        <form onsubmit="saveOpNews(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 mb-6">
+          <h3 class="font-bold text-lg text-emeraldDeep">${edit ? 'Edit Berita' : 'Buat Berita Baru'}</h3>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <input id="n-title" required value="${edit ? escapeHTML(edit.title) : ''}" placeholder="Judul berita" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <select id="n-cat" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+              ${['Pengumuman', 'Pembangunan', 'Kesehatan', 'Pertanian', 'Budaya', 'Bansos'].map(c => `<option ${edit && edit.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+            <input id="n-author" value="${edit ? escapeHTML(edit.author) : 'Pemerintah Desa'}" placeholder="Penulis" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="n-date" type="date" value="${edit ? edit.date : new Date().toISOString().slice(0, 10)}" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <select id="n-status" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+              <option value="Tayang" ${!edit || edit.status === 'Tayang' ? 'selected' : ''}>Tayang (Tampil di Web)</option>
+              <option value="Draf" ${edit && edit.status === 'Draf' ? 'selected' : ''}>Draf (Disimpan)</option>
+            </select>
+          </div>
+          <textarea id="n-summary" rows="2" required placeholder="Ringkasan singkat..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">${edit ? escapeHTML(edit.summary) : ''}</textarea>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-1.5">
+              <button type="button" onclick="wrapNewsTag('<strong>','</strong>')" class="px-2.5 py-1 rounded bg-slate-100 text-xs font-bold">Tebal</button>
+              <button type="button" onclick="wrapNewsTag('<em>','</em>')" class="px-2.5 py-1 rounded bg-slate-100 text-xs font-bold italic">Miring</button>
+              <button type="button" onclick="insertNewsSnippet('<ul><li>Poin 1</li><li>Poin 2</li></ul>')" class="px-2.5 py-1 rounded bg-slate-100 text-xs font-bold">Daftar Poin</button>
+              <button type="button" onclick="insertNewsSnippet('<blockquote>Kutipan penting...</blockquote>')" class="px-2.5 py-1 rounded bg-slate-100 text-xs font-bold">Kutipan</button>
+            </div>
+            <textarea id="n-content" rows="5" required placeholder="Isi lengkap berita..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono">${edit ? edit.content : ''}</textarea>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-sm">
+            <label class="px-4 py-2 rounded-xl bg-sageSoft text-emeraldDeep font-bold cursor-pointer">
+              Unggah Foto (Kompres Otomatis)
+              <input type="file" accept="image/*" onchange="compressNewsPhoto(event)" class="hidden" />
+            </label>
+            <label class="inline-flex items-center gap-2 font-bold">
+              <input id="n-pin" type="checkbox" ${edit && edit.pinned ? 'checked' : ''} class="w-4 h-4 accent-forest" />
+              Sematkan di Utama
+            </label>
+            ${editingNewsPhoto ? `<button type="button" onclick="editingNewsPhoto=''; showToast('Foto berita dihapus');" class="text-xs font-bold text-rose-700">Hapus Foto</button>` : ''}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-forest text-white font-bold text-sm">Simpan Berita</button>
+            <button type="button" onclick="previewDraftNews()" class="px-5 py-2.5 rounded-xl bg-gold text-white font-bold text-sm">Pratinjau</button>
+            ${edit ? `<button type="button" onclick="editingNewsId=null; editingNewsPhoto=''; renderOperatorTab();" class="px-4 py-2.5 rounded-xl bg-slate-100 font-bold text-sm">Batal Edit</button>` : ''}
+          </div>
+        </form>
+
+        <div class="space-y-3">
+          ${db.news.map(n => `
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded-full text-xs font-bold ${n.status === 'Tayang' ? 'bg-emerald-100 text-forest' : 'bg-amber-100 text-terra'}">${n.status}</span>
+                  ${n.pinned ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-gold text-white">Utama</span>` : ''}
+                  <span class="text-xs font-bold text-slate-500">${escapeHTML(n.category)} • ${escapeHTML(n.date)}</span>
+                </div>
+                <div class="font-bold text-emeraldDeep">${escapeHTML(n.title)}</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="togglePinNews('${n.id}')" class="px-3 py-1.5 rounded-lg bg-sageSoft text-xs font-bold text-emeraldDeep">${n.pinned ? 'Lepas Semat' : 'Sematkan'}</button>
+                <button type="button" onclick="editingNewsId='${n.id}'; editingNewsPhoto=''; renderOperatorTab();" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">Edit</button>
+                <button type="button" onclick="deleteOpNews('${n.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">Hapus</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function wrapNewsTag(open, close) {
+      const ta = document.getElementById('n-content');
+      const s = ta.selectionStart, e = ta.selectionEnd;
+      ta.value = ta.value.slice(0, s) + open + ta.value.slice(s, e) + close + ta.value.slice(e);
+    }
+    function insertNewsSnippet(snip) {
+      const ta = document.getElementById('n-content');
+      ta.value += (ta.value ? '\n' : '') + snip;
+    }
+    function compressNewsPhoto(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const sc = Math.min(1, maxW / img.width);
+          const c = document.createElement('canvas');
+          c.width = img.width * sc; c.height = img.height * sc;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          editingNewsPhoto = c.toDataURL('image/jpeg', 0.78);
+          showToast('Foto berita terkompresi siap disimpan.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function previewDraftNews() {
+      renderArticleReader({
+        title: document.getElementById('n-title').value || '(Tanpa Judul)',
+        category: document.getElementById('n-cat').value,
+        author: document.getElementById('n-author').value,
+        date: document.getElementById('n-date').value,
+        summary: document.getElementById('n-summary').value,
+        content: document.getElementById('n-content').value,
+        photo: editingNewsPhoto
+      });
+    }
+    function saveOpNews(e) {
+      e.preventDefault();
+      const obj = {
+        id: editingNewsId || 'n-' + Date.now(),
+        title: document.getElementById('n-title').value.trim(),
+        category: document.getElementById('n-cat').value,
+        author: document.getElementById('n-author').value.trim() || 'Pemerintah Desa',
+        date: document.getElementById('n-date').value,
+        status: document.getElementById('n-status').value,
+        summary: document.getElementById('n-summary').value.trim(),
+        content: document.getElementById('n-content').value.trim(),
+        pinned: document.getElementById('n-pin').checked,
+        photo: editingNewsPhoto
+      };
+      if (obj.pinned) db.news.forEach(x => x.pinned = false);
+      if (editingNewsId) {
+        const i = db.news.findIndex(x => x.id === editingNewsId);
+        if (i > -1) db.news[i] = obj;
+      } else {
+        db.news.unshift(obj);
+      }
+      editingNewsId = null; editingNewsPhoto = '';
+      saveDB(); renderOperatorTab();
+      showToast('Berita berhasil disimpan!');
+    }
+    function togglePinNews(id) {
+      db.news.forEach(n => n.pinned = (n.id === id ? !n.pinned : false));
+      saveDB(); renderOperatorTab();
+    }
+    function deleteOpNews(id) {
+      askConfirm('Hapus Berita?', 'Berita ini akan dihapus secara permanen.', () => {
+        db.news = db.news.filter(n => n.id !== id);
+        saveDB(); renderOperatorTab();
+        showToast('Berita dihapus.');
+      });
+    }
+
+    function renderOpKilat(box) {
+      box.innerHTML = `
+        <h2 class="font-display text-2xl font-bold text-emeraldDeep mb-4">Info Kilat & Pita Pengumuman Atas</h2>
+        <form onsubmit="saveOpBanner(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 mb-6">
+          <h3 class="font-bold text-lg text-emeraldDeep">Pita Pengumuman Atas</h3>
+          <label class="inline-flex items-center gap-2 font-bold text-sm">
+            <input id="b-active" type="checkbox" ${db.banner.active ? 'checked' : ''} class="w-4 h-4 accent-forest" /> Tampilkan pita di atas web publik
+          </label>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <select id="b-tone" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+              <option value="hijau" ${db.banner.tone === 'hijau' ? 'selected' : ''}>Hijau (Informasi)</option>
+              <option value="emas" ${db.banner.tone === 'emas' ? 'selected' : ''}>Emas (Perhatian)</option>
+              <option value="merah" ${db.banner.tone === 'merah' ? 'selected' : ''}>Merah (Penting)</option>
+            </select>
+            <input id="b-text" value="${escapeHTML(db.banner.text)}" placeholder="Judul singkat pita" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="b-detail" value="${escapeHTML(db.banner.detail)}" placeholder="Keterangan singkat" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300" />
+          </div>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-forest text-white font-bold text-sm">Simpan Pita Atas</button>
+        </form>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-lg text-emeraldDeep mb-3">Teks Berjalan (Info Kilat)</h3>
+          <form onsubmit="addOpTicker(event)" class="flex gap-2 mb-4">
+            <input id="t-new" required placeholder="Tulis info kilat baru..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <button type="submit" class="px-5 py-2 rounded-xl bg-gold text-white font-bold text-sm">+ Tambah</button>
+          </form>
+          <div class="space-y-2">
+            ${db.ticker.map(t => `
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-cream border border-slate-200 text-sm">
+                <span>${escapeHTML(t.text)}</span>
+                <button type="button" onclick="db.ticker=db.ticker.filter(x=>x.id!=='${t.id}'); saveDB(); renderOperatorTab();" class="text-xs font-bold text-rose-700">Hapus</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function saveOpBanner(e) {
+      e.preventDefault();
+      db.banner = {
+        active: document.getElementById('b-active').checked,
+        tone: document.getElementById('b-tone').value,
+        text: document.getElementById('b-text').value.trim(),
+        detail: document.getElementById('b-detail').value.trim()
+      };
+      saveDB(); showToast('Pita pengumuman disimpan!');
+    }
+    function addOpTicker(e) {
+      e.preventDefault();
+      db.ticker.push({ id: 't-' + Date.now(), text: document.getElementById('t-new').value.trim() });
+      saveDB(); renderOperatorTab(); showToast('Info kilat ditambahkan.');
+    }
+
+    function renderOpAgenda(box) {
+      const ed = editingAgendaId ? db.agendas.find(a => a.id === editingAgendaId) : null;
+      box.innerHTML = `
+        <h2 class="font-display text-2xl font-bold text-emeraldDeep mb-4">Agenda Desa</h2>
+        <form onsubmit="saveOpAgenda(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 mb-6 text-sm">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="ag-title" required value="${ed ? escapeHTML(ed.title) : ''}" placeholder="Nama kegiatan" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="ag-date" required value="${ed ? escapeHTML(ed.date) : ''}" placeholder="Hari / Tanggal" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="ag-time" required value="${ed ? escapeHTML(ed.time) : ''}" placeholder="Jam (mis. 08.30 WIB)" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="ag-loc" required value="${ed ? escapeHTML(ed.location) : ''}" placeholder="Lokasi" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="ag-pj" value="${ed ? escapeHTML(ed.pj) : ''}" placeholder="Penanggung jawab (PJ)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300" />
+          </div>
+          <textarea id="ag-desc" rows="2" placeholder="Deskripsi singkat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">${ed ? escapeHTML(ed.desc) : ''}</textarea>
+          <div class="flex gap-2">
+            <button type="submit" class="px-5 py-2 rounded-xl bg-forest text-white font-bold">Simpan Agenda</button>
+            ${ed ? `<button type="button" onclick="editingAgendaId=null; renderOperatorTab();" class="px-4 py-2 rounded-xl bg-slate-100 font-bold">Batal</button>` : ''}
+          </div>
+        </form>
+        <div class="space-y-2.5">
+          ${db.agendas.map(a => `
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-wrap justify-between gap-2">
+              <div>
+                <div class="font-bold text-emeraldDeep">${escapeHTML(a.title)}</div>
+                <div class="text-xs text-slate-600">${escapeHTML(a.date)} • ${escapeHTML(a.time)} • ${escapeHTML(a.location)}</div>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="editingAgendaId='${a.id}'; renderOperatorTab();" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">Edit</button>
+                <button type="button" onclick="db.agendas=db.agendas.filter(x=>x.id!=='${a.id}'); saveDB(); renderOperatorTab();" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">Hapus</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    function saveOpAgenda(e) {
+      e.preventDefault();
+      const obj = {
+        id: editingAgendaId || 'ag-' + Date.now(),
+        title: document.getElementById('ag-title').value.trim(),
+        date: document.getElementById('ag-date').value.trim(),
+        time: document.getElementById('ag-time').value.trim(),
+        location: document.getElementById('ag-loc').value.trim(),
+        pj: document.getElementById('ag-pj').value.trim(),
+        desc: document.getElementById('ag-desc').value.trim()
+      };
+      if (editingAgendaId) {
+        const i = db.agendas.findIndex(x => x.id === editingAgendaId);
+        if (i > -1) db.agendas[i] = obj;
+      } else db.agendas.push(obj);
+      editingAgendaId = null; saveDB(); renderOperatorTab(); showToast('Agenda disimpan!');
+    }
+
+    function renderOpSOTK(box) {
+      const ed = editingSOTKId ? db.sotk.find(s => s.id === editingSOTKId) : null;
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 class="font-display text-2xl font-bold text-emeraldDeep">SOTK & Foto Perangkat</h2>
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-emeraldDeep">Cetak Bagan SOTK</button>
+        </div>
+
+        <form onsubmit="saveOpSOTK(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 mb-6 text-sm no-print">
+          <h3 class="font-bold text-emeraldDeep">${ed ? 'Edit Perangkat' : 'Tambah Perangkat'}</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="s-name" required value="${ed ? escapeHTML(ed.name) : ''}" placeholder="Nama lengkap" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="s-role" required value="${ed ? escapeHTML(ed.role) : ''}" placeholder="Jabatan" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <select id="s-unit" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+              ${['Pimpinan', 'Sekretariat', 'Kaur', 'Kasi', 'Kadus'].map(u => `<option ${ed && ed.unit === u ? 'selected' : ''}>${u}</option>`).join('')}
+            </select>
+            <input id="s-phone" value="${ed ? escapeHTML(ed.phone || '') : ''}" placeholder="Telepon / WA (opsional)" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+          </div>
+          <textarea id="s-tupoksi" rows="2" placeholder="Uraian tugas pokok & fungsi..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">${ed ? escapeHTML(ed.tupoksi || '') : ''}</textarea>
+          <div class="flex gap-2">
+            <button type="submit" class="px-5 py-2 rounded-xl bg-forest text-white font-bold">Simpan Data</button>
+            ${ed ? `<button type="button" onclick="editingSOTKId=null; renderOperatorTab();" class="px-4 py-2 rounded-xl bg-slate-100 font-bold">Batal</button>` : ''}
+          </div>
+        </form>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${db.sotk.map((m, idx) => `
+            <div class="print-card bg-white rounded-2xl p-4 border border-slate-200 text-center flex flex-col justify-between">
+              <div>
+                ${m.photo
+                  ? `<img src="${m.photo}" alt="${escapeHTML(m.name)}" class="w-20 h-20 rounded-full object-cover mx-auto border-2 border-gold" />`
+                  : `<div class="w-20 h-20 rounded-full bg-forest text-white font-display font-bold text-xl flex items-center justify-center mx-auto">${getInitials(m.name)}</div>`}
+                <div class="font-bold text-emeraldDeep mt-2">${escapeHTML(m.name)}</div>
+                <div class="text-xs font-bold text-terra">${escapeHTML(m.role)}</div>
+                <div class="text-[11px] text-slate-500">${escapeHTML(m.unit)}</div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5 no-print">
+                <label class="block w-full py-1.5 rounded-lg bg-gold text-white text-xs font-bold cursor-pointer">
+                  Unggah / Ganti Foto
+                  <input type="file" accept="image/*" onchange="pickSOTKPhoto(event,'${m.id}')" class="hidden" />
+                </label>
+                <div class="flex gap-1">
+                  <button type="button" onclick="moveSOTK(${idx},-1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold" title="Naik">↑</button>
+                  <button type="button" onclick="moveSOTK(${idx},1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold" title="Turun">↓</button>
+                  <button type="button" onclick="editingSOTKId='${m.id}'; renderOperatorTab();" class="flex-1 py-1 rounded bg-sageSoft text-xs font-bold text-emeraldDeep">Edit</button>
+                  <button type="button" onclick="deleteOpSOTK('${m.id}')" class="px-2 py-1 rounded bg-rose-50 text-rose-700 text-xs font-bold">✕</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function saveOpSOTK(e) {
+      e.preventDefault();
+      const obj = {
+        id: editingSOTKId || 's-' + Date.now(),
+        name: document.getElementById('s-name').value.trim(),
+        role: document.getElementById('s-role').value.trim(),
+        unit: document.getElementById('s-unit').value,
+        phone: document.getElementById('s-phone').value.trim(),
+        tupoksi: document.getElementById('s-tupoksi').value.trim(),
+        photo: ''
+      };
+      if (editingSOTKId) {
+        const i = db.sotk.findIndex(x => x.id === editingSOTKId);
+        obj.photo = db.sotk[i].photo || '';
+        db.sotk[i] = obj;
+      } else db.sotk.push(obj);
+      editingSOTKId = null; saveDB(); renderOperatorTab(); showToast('Data SOTK disimpan!');
+    }
+    function moveSOTK(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= db.sotk.length) return;
+      [db.sotk[idx], db.sotk[target]] = [db.sotk[target], db.sotk[idx]];
+      saveDB(); renderOperatorTab();
+    }
+    function deleteOpSOTK(id) {
+      askConfirm('Hapus Perangkat?', 'Data ini akan dihapus dari SOTK.', () => {
+        db.sotk = db.sotk.filter(x => x.id !== id);
+        saveDB(); renderOperatorTab();
+      });
+    }
+    function pickSOTKPhoto(ev, id) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          cropTargetId = id; cropImg = img;
+          document.getElementById('crop-zoom').value = 1;
+          document.getElementById('crop-x').value = 0;
+          document.getElementById('crop-y').value = 0;
+          drawCropCanvas();
+          openModal('modal-crop');
+        };
+        img.src = e.target.result;
+      };
+      r.readAsDataURL(file);
+      ev.target.value = '';
+    }
+    function drawCropCanvas() {
+      const c = document.getElementById('crop-canvas');
+      const ctx = c.getContext('2d');
+      const z = parseFloat(document.getElementById('crop-zoom').value);
+      const ox = parseFloat(document.getElementById('crop-x').value);
+      const oy = parseFloat(document.getElementById('crop-y').value);
+      document.getElementById('crop-zoom-val').textContent = z.toFixed(1) + 'x';
+      ctx.clearRect(0, 0, c.width, c.height);
+      if (!cropImg) return;
+      const sc = Math.max(c.width / cropImg.width, c.height / cropImg.height) * z;
+      const dw = cropImg.width * sc, dh = cropImg.height * sc;
+      ctx.drawImage(cropImg, (c.width - dw) / 2 + ox, (c.height - dh) / 2 + oy, dw, dh);
+    }
+    function saveCroppedSOTKPhoto() {
+      const out = document.createElement('canvas');
+      out.width = 320; out.height = 320;
+      out.getContext('2d').drawImage(document.getElementById('crop-canvas'), 0, 0, 320, 320);
+      const i = db.sotk.findIndex(x => x.id === cropTargetId);
+      if (i > -1) {
+        db.sotk[i].photo = out.toDataURL('image/jpeg', 0.82);
+        saveDB(); renderOperatorTab();
+        showToast('Foto perangkat berhasil disimpan!');
+      }
+      closeModal('modal-crop');
+    }
+
+    function renderOpAspirasi(box) {
+      box.innerHTML = `
+        <h2 class="font-display text-2xl font-bold text-emeraldDeep mb-4">Kotak Masuk Aspirasi Warga</h2>
+        <div class="space-y-3">
+          ${db.aspirations.map(a => `
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2">
+              <div class="flex flex-wrap justify-between gap-2">
+                <div>
+                  <span class="font-bold text-emeraldDeep">${escapeHTML(a.name)}</span>
+                  <span class="ml-2 px-2 py-0.5 rounded-full bg-sageSoft text-forest text-xs font-bold">${escapeHTML(a.topic)}</span>
+                  <span class="ml-2 text-xs text-slate-500">${escapeHTML(a.date)}</span>
+                </div>
+                <select onchange="updateOpAspStatus('${a.id}', this.value)" class="text-xs font-bold border rounded-lg px-2 py-1">
+                  ${['Baru', 'Diproses', 'Selesai'].map(st => `<option ${a.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                </select>
+              </div>
+              <p class="text-sm text-slate-700">${escapeHTML(a.message)}</p>
+              <div class="flex gap-2 pt-2">
+                <input type="text" placeholder="Catatan tanggapan operator..." value="${escapeHTML(a.note || '')}" onchange="updateOpAspNote('${a.id}', this.value)" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs" />
+                <button type="button" onclick="db.aspirations=db.aspirations.filter(x=>x.id!=='${a.id}'); saveDB(); renderOperatorTab();" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">Hapus</button>
+              </div>
+            </div>
+          `).join('') || `<div class="bg-white rounded-2xl p-6 text-center text-slate-500 border border-slate-200">Belum ada aspirasi masuk.</div>`}
+        </div>
+      `;
+    }
+    function updateOpAspStatus(id, st) {
+      const a = db.aspirations.find(x => x.id === id);
+      if (a) { a.status = st; saveDB(); showToast('Status diperbarui.'); }
+    }
+    function updateOpAspNote(id, note) {
+      const a = db.aspirations.find(x => x.id === id);
+      if (a) { a.note = note; saveDB(); showToast('Catatan disimpan.'); }
+    }
+
+    function renderOpPengaturan(box) {
+      box.innerHTML = `
+        <h2 class="font-display text-2xl font-bold text-emeraldDeep mb-4">Pengaturan, Keamanan & Cadangan</h2>
+        <div class="grid lg:grid-cols-2 gap-6">
+          <form onsubmit="saveOpCredentials(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3 text-sm">
+            <h3 class="font-bold text-lg text-emeraldDeep">Ubah Username & Password</h3>
+            <input id="sec-user" required value="${escapeHTML(db.auth.username)}" placeholder="Username baru" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="sec-old" type="password" required placeholder="Password saat ini" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="sec-new" type="password" required placeholder="Password baru" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white font-bold">Perbarui Kredensial</button>
+          </form>
+
+          <form onsubmit="saveOpVillageInfo(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3 text-sm">
+            <h3 class="font-bold text-lg text-emeraldDeep">Identitas & Kontak Desa</h3>
+            <input id="vi-addr" value="${escapeHTML(db.settings.address)}" placeholder="Alamat lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="vi-open" type="number" value="${db.settings.openHour}" placeholder="Jam buka" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              <input id="vi-close" type="number" value="${db.settings.closeHour}" placeholder="Jam tutup" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <input id="vi-wa" value="${escapeHTML(db.settings.waNumber)}" placeholder="No. WA Layanan (628...)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="vi-pusk" value="${escapeHTML(db.settings.contactPuskesmas)}" placeholder="Telp Puskesmas / Bidan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="vi-bhabin" value="${escapeHTML(db.settings.contactBhabin)}" placeholder="Telp Bhabinkamtibmas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="vi-babinsa" value="${escapeHTML(db.settings.contactBabinsa)}" placeholder="Telp Babinsa" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-forest text-white font-bold">Simpan Info Desa</button>
+          </form>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3 text-sm">
+            <h3 class="font-bold text-lg text-emeraldDeep">Cadangan & Reset Data</h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportBackupJSON()" class="px-4 py-2 rounded-xl bg-sageSoft text-emeraldDeep font-bold">Ekspor Cadangan (.json)</button>
+              <label class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-emeraldDeep font-bold cursor-pointer">
+                Impor Cadangan (.json)
+                <input type="file" accept="application/json" onchange="importBackupJSON(event)" class="hidden" />
+              </label>
+            </div>
+            <button type="button" onclick="resetDemoData()" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold">Reset Data Demo</button>
+          </div>
+
+          <div class="bg-goldSoft rounded-2xl p-5 border border-gold/40 text-sm">
+            <h3 class="font-bold text-lg text-emeraldDeep mb-2">Catatan Akses Tersembunyi Operator</h3>
+            <ul class="space-y-1.5 text-ink">
+              <li>1. Tambahkan <strong>#operator</strong> di ujung alamat web.</li>
+              <li>2. Tekan tombol <strong>Ctrl + Shift + L</strong> pada keyboard.</li>
+              <li>3. Ketuk teks hak cipta <em>"© 2026 Pemerintah Desa Sindangsari"</em> di footer sebanyak <strong>5 kali cepat</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveOpCredentials(e) {
+      e.preventDefault();
+      const oldP = document.getElementById('sec-old').value;
+      if (sha256(oldP) !== db.auth.passwordHash) {
+        return showToast('Password saat ini tidak sesuai.', true);
+      }
+      db.auth.username = document.getElementById('sec-user').value.trim();
+      db.auth.passwordHash = sha256(document.getElementById('sec-new').value);
+      saveDB();
+      document.getElementById('op-active-user').textContent = db.auth.username;
+      e.target.reset();
+      showToast('Kredensial operator berhasil diperbarui!');
+    }
+    function saveOpVillageInfo(e) {
+      e.preventDefault();
+      db.settings.address = document.getElementById('vi-addr').value.trim();
+      db.settings.openHour = Number(document.getElementById('vi-open').value) || 8;
+      db.settings.closeHour = Number(document.getElementById('vi-close').value) || 15;
+      db.settings.waNumber = document.getElementById('vi-wa').value.trim();
+      db.settings.contactPuskesmas = document.getElementById('vi-pusk').value.trim();
+      db.settings.contactBhabin = document.getElementById('vi-bhabin').value.trim();
+      db.settings.contactBabinsa = document.getElementById('vi-babinsa').value.trim();
+      saveDB(); showToast('Identitas & kontak desa disimpan.');
+    }
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cadangan-portal-sindangsari.json';
+      a.click();
+      showToast('Cadangan JSON berhasil diunduh.');
+    }
+    function importBackupJSON(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.news && parsed.sotk) {
+            db = Object.assign(getDefaultData(), parsed);
+            saveDB(); renderOperatorTab();
+            showToast('Data cadangan berhasil dipulihkan!');
+          } else showToast('Format file cadangan tidak sesuai.', true);
+        } catch (err) { showToast('File JSON rusak.', true); }
+      };
+      r.readAsText(file);
+    }
+    function resetDemoData() {
+      askConfirm('Reset ke Data Demo?', 'Seluruh berita, foto, agenda, dan aspirasi akan dikembalikan ke data awal.', () => {
+        db = getDefaultData();
+        saveDB();
+        renderOperatorTab();
+        showToast('Data demo berhasil direset.');
+      });
+    }
+
+    /* ---------- INIT ---------- */
+    function initApp() {
+      loadA11y();
+      applySiteLogo();
+      tickClock();
+      setInterval(tickClock, 1000);
+      checkSecretRoute();
+    }
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
