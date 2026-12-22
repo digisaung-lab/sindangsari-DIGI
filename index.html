@@ -3513,11 +3513,12 @@
   </script>
 
   <!-- =========================================================================
-       FIREBASE FIRESTORE REAL-TIME SYNC (Project: saung-digi)
+       FIREBASE FIRESTORE REAL-TIME SYNC (Project: saungdigi-b3c19)
        Path: /artifacts/{appId}/public/data/{meta|news|agendas|sotk|aspirations}
   ========================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
@@ -3532,13 +3533,13 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAjzB-qB9Ph1onaEkUNyMvEhjVuE1h2_VE",
-      authDomain: "saung-digi.firebaseapp.com",
-      projectId: "saung-digi",
-      storageBucket: "saung-digi.firebasestorage.app",
-      messagingSenderId: "996124951370",
-      appId: "1:996124951370:web:abd095957c4976d49277b3",
-      measurementId: "G-TJEGZ2WZ0V"
+      apiKey: "AIzaSyDz1S_OgoIqKwy5AUihH9KYjjDxe0zDqfk",
+      authDomain: "saungdigi-b3c19.firebaseapp.com",
+      projectId: "saungdigi-b3c19",
+      storageBucket: "saungdigi-b3c19.firebasestorage.app",
+      messagingSenderId: "785670280194",
+      appId: "1:785670280194:web:d43d7936fd746a890dc31b",
+      measurementId: "G-5Y4KV3WMHC"
     };
 
     // Helper jembatan defensif — mencegah ReferenceError dalam kondisi urutan muat apa pun
@@ -3587,6 +3588,7 @@
     }
 
     let fbApp = null;
+    let analytics = null;
     let fsDb = null;
     let auth = null;
     let cloudUser = null;
@@ -3683,7 +3685,7 @@
 
         if (res.status === 404) {
           if (apiLower.includes('database') && apiLower.includes('does not exist')) {
-            const msg = 'Database Firestore "(default)" belum dibuat di proyek saung-digi. Buka Firebase Console → Build → Firestore Database → Create database.';
+            const msg = 'Database Firestore "(default)" belum dibuat di proyek saungdigi-b3c19. Buka Firebase Console → Build → Firestore Database → Create database.';
             uiDiag({ probe: msg, probeTone: 'err', lastError: apiMsg });
             if (updateBadgeIfUnconfirmed && !serverConfirmed) {
               hasFatalError = true;
@@ -3750,7 +3752,7 @@
         console.error(`Firestore [${label}] DB missing:`, err);
         uiStatus('error', 'Database Firestore belum dibuat');
         if (!silentToast) {
-          uiToast('Database Firestore (default) belum dibuat di proyek saung-digi.', true);
+          uiToast('Database Firestore (default) belum dibuat di proyek saungdigi-b3c19.', true);
         }
         return;
       }
@@ -4105,6 +4107,13 @@
 
         if (!fbApp) {
           fbApp = initializeApp(firebaseConfig);
+        }
+        if (!analytics) {
+          try {
+            analytics = getAnalytics(fbApp);
+          } catch (anErr) {
+            console.warn('Analytics dilewati:', anErr?.message || anErr);
+          }
         }
         if (!fsDb) {
           try {
