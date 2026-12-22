@@ -4200,7 +4200,7 @@
     }
   </script>
   <!-- Soundtrack / Musik Latar Desa Sindangsari -->
-  <audio id="bg-soundtrack" src="soundtrack.mp3" loop preload="metadata"></audio>
+  <audio id="bg-soundtrack" src="soundtrack.mp3" loop preload="auto" autoplay></audio>
 
   <button id="btn-soundtrack" type="button" onclick="toggleSoundtrack()"
     class="fixed bottom-5 left-5 z-50 px-3.5 py-2.5 rounded-full bg-emeraldDeep/95 hover:bg-forest text-goldSoft border border-goldSoft/40 shadow-xl backdrop-blur text-xs font-bold flex items-center gap-2 transition no-print"
@@ -4227,22 +4227,62 @@
       if (!audio) return;
       audio.volume = 0.35; // Volume lembut agar nyaman didengar
 
+      let userManuallyPaused = false;
+
+      function setPlayingUI(isPlaying) {
+        iconOff.classList.toggle('hidden', isPlaying);
+        iconOn.classList.toggle('hidden', !isPlaying);
+        label.textContent = isPlaying ? 'Jeda Musik' : 'Putar Musik';
+      }
+
+      function removeUnlockListeners() {
+        ['click', 'touchstart', 'keydown'].forEach(ev => {
+          document.removeEventListener(ev, tryAutoPlayOnInteraction);
+        });
+      }
+
+      function tryAutoPlayOnInteraction(e) {
+        // Jangan ganggu jika yang diklik adalah tombol soundtrack sendiri
+        if (e && e.target && e.target.closest('#btn-soundtrack')) return;
+        if (userManuallyPaused || !audio.paused) {
+          removeUnlockListeners();
+          return;
+        }
+        audio.play().then(() => {
+          setPlayingUI(true);
+          removeUnlockListeners();
+        }).catch(() => {});
+      }
+
+      // 1. Coba putar langsung saat halaman dimuat
+      window.addEventListener('DOMContentLoaded', () => {
+        audio.play().then(() => {
+          setPlayingUI(true);
+        }).catch(() => {
+          // 2. Jika diblokir browser, putar otomatis pada sentuhan/klik pertama di mana saja
+          setPlayingUI(false);
+          ['click', 'touchstart', 'keydown'].forEach(ev => {
+            document.addEventListener(ev, tryAutoPlayOnInteraction, { passive: true });
+          });
+        });
+      });
+
+      // 3. Kontrol manual tombol Putar / Jeda
       window.toggleSoundtrack = function () {
         if (audio.paused) {
+          userManuallyPaused = false;
           audio.play().then(() => {
-            iconOff.classList.add('hidden');
-            iconOn.classList.remove('hidden');
-            label.textContent = 'Jeda Musik';
+            setPlayingUI(true);
+            removeUnlockListeners();
           }).catch(() => {
             if (typeof showToast === 'function') {
               showToast('Musik belum dapat diputar. Pastikan file soundtrack.mp3 tersedia.', true);
             }
           });
         } else {
+          userManuallyPaused = true;
           audio.pause();
-          iconOff.classList.remove('hidden');
-          iconOn.classList.add('hidden');
-          label.textContent = 'Putar Musik';
+          setPlayingUI(false);
         }
       };
     })();
