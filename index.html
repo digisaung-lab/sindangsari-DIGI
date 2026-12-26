@@ -4208,6 +4208,122 @@
       initCloud();
     }
   </script>
+  <!-- =========================================================================
+     WIDGET CHATBOT AI WARGA — DESA SINDANGSARI (via Cloudflare Workers)
+========================================================================== -->
+<div id="ai-chat-root" class="fixed bottom-5 left-5 z-50 no-print">
+  <!-- Tombol Buka Chat -->
+  <button id="ai-chat-toggle" type="button" onclick="toggleAiChat()"
+    class="flex items-center gap-2 px-4 py-3 rounded-full bg-forest hover:bg-bamboo text-white font-bold text-sm shadow-xl border border-goldSoft/40 transition">
+    <svg class="w-5 h-5 text-goldSoft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span>Tanya AI Desa</span>
+  </button>
+
+  <!-- Panel Chat -->
+  <div id="ai-chat-panel"
+    class="hidden mt-3 w-[calc(100vw-2.5rem)] max-w-sm bg-white rounded-3xl shadow-2xl border border-emerald-900/15 overflow-hidden flex flex-col max-h-[75vh]">
+    <div class="bg-emeraldDeep text-white px-4 py-3 flex items-center justify-between">
+      <div>
+        <div class="font-display font-bold text-sm text-goldSoft">Asisten AI Desa Sindangsari</div>
+        <div class="text-[11px] text-white/75">Tanya syarat surat, jadwal, atau info desa</div>
+      </div>
+      <button type="button" onclick="toggleAiChat(false)"
+        class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm">✕</button>
+    </div>
+
+    <div id="ai-chat-messages" class="p-4 space-y-3 overflow-y-auto flex-1 bg-cream text-sm min-h-[240px]">
+      <div class="bg-white border border-emerald-900/10 rounded-2xl rounded-tl-sm p-3 text-slate-800 shadow-sm">
+        Wilujeng sumping! Saya Asisten AI Desa Sindangsari. Ada yang bisa dibantu? Contoh: <em>"Syarat bikin SKU apa saja?"</em>
+      </div>
+    </div>
+
+    <form onsubmit="sendAiChat(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+      <input id="ai-chat-input" type="text" required placeholder="Ketik pertanyaan Anda..."
+        class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest" />
+      <button id="ai-chat-send" type="submit"
+        class="px-4 py-2.5 rounded-xl bg-forest hover:bg-bamboo text-white font-bold text-sm transition shrink-0">
+        Kirim
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const AI_WORKER_URL = "https://saungdigi-ai.wisnurosse064.workers.dev";
+
+  function toggleAiChat(force) {
+    const panel = document.getElementById("ai-chat-panel");
+    const btn = document.getElementById("ai-chat-toggle");
+    if (!panel || !btn) return;
+    const willOpen = typeof force === "boolean" ? force : panel.classList.contains("hidden");
+    panel.classList.toggle("hidden", !willOpen);
+    btn.classList.toggle("hidden", willOpen);
+    if (willOpen) {
+      setTimeout(() => document.getElementById("ai-chat-input")?.focus(), 100);
+    }
+  }
+
+  function appendAiBubble(text, isUser = false) {
+    const box = document.getElementById("ai-chat-messages");
+    if (!box) return null;
+    const div = document.createElement("div");
+    div.className = isUser
+      ? "ml-8 bg-forest text-white rounded-2xl rounded-tr-sm p-3 shadow-sm whitespace-pre-wrap"
+      : "mr-4 bg-white border border-emerald-900/10 text-slate-800 rounded-2xl rounded-tl-sm p-3 shadow-sm whitespace-pre-wrap";
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    return div;
+  }
+
+  async function sendAiChat(e) {
+    e.preventDefault();
+    const input = document.getElementById("ai-chat-input");
+    const sendBtn = document.getElementById("ai-chat-send");
+    const prompt = input.value.trim();
+    if (!prompt) return;
+
+    appendAiBubble(prompt, true);
+    input.value = "";
+    sendBtn.disabled = true;
+    const loadingEl = appendAiBubble("Sedang mengetik jawaban...", false);
+
+    // Ambil konteks ringkas langsung dari data portal jika tersedia
+    const openH = window.db?.settings?.openHour ?? 8;
+    const closeH = window.db?.settings?.closeHour ?? 15;
+    const latestNews = (window.db?.news || [])
+      .filter(n => n.status === "Tayang")
+      .slice(0, 3)
+      .map(n => `- ${n.title} (${n.date})`)
+      .join("\n");
+
+    const systemInstruction = `Anda adalah Asisten AI resmi dan ramah untuk Portal Desa Sindangsari, Kec. Cikaum, Kab. Subang, Jawa Barat.
+Jawab singkat, jelas, sopan, dan mudah dipahami warga termasuk lansia dalam Bahasa Indonesia.
+Informasi kantor: buka Senin-Jumat pukul ${openH}:00-${closeH}:00 WIB.
+Berita terbaru:
+${latestNews || "Belum ada berita terbaru."}
+Syarat umum surat keterangan: fotokopi KTP, fotokopi KK, dan pengantar RT/RW.`;
+
+    try {
+      const res = await fetch(AI_WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, systemInstruction })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Gagal terhubung ke AI.");
+      loadingEl.textContent = data.reply || "Maaf, saya belum bisa menjawab itu.";
+    } catch (err) {
+      loadingEl.textContent = "Maaf, layanan AI sedang tidak dapat dihubungi: " + err.message;
+    } finally {
+      sendBtn.disabled = false;
+      const box = document.getElementById("ai-chat-messages");
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+  }
+</script>
   <!-- Soundtrack / Musik Latar Desa Sindangsari -->
   <audio id="bg-soundtrack" src="soundtrack.mp3" loop preload="auto" autoplay></audio>
 
