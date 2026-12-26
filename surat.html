@@ -112,6 +112,16 @@
     <!-- PANEL FORM INPUT -->
     <section class="no-print bg-white rounded-3xl p-5 sm:p-6 border border-emerald-900/15 shadow-sm space-y-4">
       <h1 class="font-display text-xl font-bold text-emeraldDeep">Formulir Pembuatan Surat</h1>
+      <div class="p-3.5 rounded-2xl bg-sageSoft border border-emerald-900/10 space-y-2">
+        <div class="text-xs font-extrabold text-emeraldDeep">AI Bantu Isi Otomatis</div>
+        <textarea id="ai-surat-prompt" rows="2"
+          placeholder="Contoh: Buatkan SKU untuk Ahmad Suryadi, NIK 3213011205900001, laki-laki, Kp. Sindangsari RT 02/01, usaha warung sembako."
+          class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-forest"></textarea>
+        <button id="ai-surat-btn" type="button" onclick="autoFillWithAI()"
+          class="w-full py-2 rounded-xl bg-emeraldDeep hover:bg-forest text-goldSoft font-bold text-xs transition">
+          Isi Formulir Otomatis dengan AI
+        </button>
+      </div>
 
       <div>
         <label class="block text-xs font-bold text-emeraldDeep mb-1" for="tpl-type">Jenis Surat</label>
@@ -450,6 +460,82 @@
       suratLogs = items;
       renderHistory();
     };
+    window.applySuratLogs = (items) => {
+      suratLogs = items;
+      renderHistory();
+    };
+
+    // ▼ TEMPEL KODE BAGIAN B DI SINI ▼
+    const AI_WORKER_URL = "https://saungdigi-ai.wisnurosse064.workers.dev";
+
+    async function autoFillWithAI() {
+      const promptEl = document.getElementById("ai-surat-prompt");
+      const btn = document.getElementById("ai-surat-btn");
+      const text = promptEl.value.trim();
+      if (!text) return alert("Tulis dulu keterangan singkat surat yang ingin dibuat.");
+
+      btn.disabled = true;
+      btn.textContent = "Memproses dengan AI...";
+
+      const systemInstruction = `Ekstrak data dari kalimat bahasa Indonesia menjadi JSON valid SAJA tanpa teks tambahan, tanpa markdown backticks.
+Format JSON:
+{
+  "type": "domisili" | "sku" | "sktm" | "belum_menikah" | "kematian" | "kelahiran",
+  "nama": "",
+  "nik": "",
+  "jk": "Laki-laki" | "Perempuan",
+  "ttl": "",
+  "agama": "Islam" | "Kristen" | "Katolik" | "Hindu" | "Buddha" | "Konghucu",
+  "kerja": "",
+  "status": "Kawin" | "Belum Kawin" | "Cerai Hidup" | "Cerai Mati",
+  "alamat": "",
+  "extra": ""
+}
+Jika data tidak disebutkan, isi string kosong "". Untuk field "extra", tulis keperluan/nama usaha/detail secara rapi dan resmi.`;
+
+      try {
+        const res = await fetch(AI_WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: text, systemInstruction })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Gagal memanggil AI");
+
+        const cleaned = (data.reply || "").replace(/```json|```/gi, "").trim();
+        const parsed = JSON.parse(cleaned);
+
+        if (parsed.type && LETTER_META[parsed.type]) {
+          document.getElementById("tpl-type").value = parsed.type;
+          const kode = LETTER_META[parsed.type].kode;
+          const now = new Date();
+          document.getElementById("f-nomor").value = `${kode} / 001 / Ds.2004 / ${toRomanMonth(now.getMonth())} / ${now.getFullYear()}`;
+        }
+        if (parsed.nama) document.getElementById("f-nama").value = parsed.nama;
+        if (parsed.nik) document.getElementById("f-nik").value = parsed.nik;
+        if (parsed.jk) document.getElementById("f-jk").value = parsed.jk;
+        if (parsed.ttl) document.getElementById("f-ttl").value = parsed.ttl;
+        if (parsed.agama) document.getElementById("f-agama").value = parsed.agama;
+        if (parsed.kerja) document.getElementById("f-kerja").value = parsed.kerja;
+        if (parsed.status) document.getElementById("f-status").value = parsed.status;
+        if (parsed.alamat) document.getElementById("f-alamat").value = parsed.alamat;
+        if (parsed.extra) document.getElementById("f-extra").value = parsed.extra;
+
+        renderPreview();
+      } catch (err) {
+        alert("Gagal mengisi otomatis: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Isi Formulir Otomatis dengan AI";
+      }
+    }
+    // ▲ SELESAI KODE BAGIAN B ▲
+
+    setDefaultNumberAndDate();
+    renderPreview();
+  </script>
+
+  <!-- FIREBASE SYNC (Project: saungdigi-b3c19) -->
 
     setDefaultNumberAndDate();
     renderPreview();
